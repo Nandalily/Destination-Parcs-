@@ -8,7 +8,8 @@
     "dev": "node --watch server.js",
     "build:data": "python3 scripts/build-data.py ./ACTIVITIES_PLANNER.docx",
     "create-admin": "node scripts/create-admin.js",
-    "db:export": "node scripts/db-export.js"
+    "db:export": "node scripts/db-export.js",
+    "uploads:push": "node scripts/push-uploads.js"
   },
   "engines": {
     "node": ">=18"
@@ -29,6 +30,7 @@
     "multer": "^2.5.0",
     "mysql2": "^3.24.6",
     "pdfkit": "^0.20.2",
+    "pg": "^8.23.1",
     "sharp": "^0.35.5"
   }
 }

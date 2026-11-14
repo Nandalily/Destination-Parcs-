@@ -16,6 +16,7 @@ const media = require('./src/lib/media');
 const { icon } = require('./src/lib/icons');
 const store = require('./src/lib/store');
 const uploads = require('./src/lib/uploads');
+const remote = require('./src/lib/remote');
 
 const app = express();
 const isProd = process.env.NODE_ENV === 'production';
@@ -33,8 +34,8 @@ app.use(helmet({
   contentSecurityPolicy: {
     useDefaults: true,
     directives: {
-      'img-src': ["'self'", 'data:', 'blob:', 'https://*.tile.openstreetmap.org'],
-      'media-src': ["'self'", 'blob:'],
+      'img-src': ["'self'", 'data:', 'blob:', 'https://*.tile.openstreetmap.org', ...(remote.enabled ? [remote.host()] : [])],
+      'media-src': ["'self'", 'blob:', ...(remote.enabled ? [remote.host()] : [])],
       'frame-src': ["'self'", 'https://www.openstreetmap.org', 'https://www.youtube-nocookie.com', 'https://player.vimeo.com'],
       'script-src': ["'self'"],
       'style-src': ["'self'", "'unsafe-inline'"],
@@ -67,6 +68,8 @@ app.use((req, res, next) => { req.sessionOptions.secure = isProd && process.env.
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: isProd ? '7d' : 0 }));
 // Photos and videos uploaded from the team area. Long cache: file names are unique.
 app.use('/uploads', express.static(uploads.ROOT, { maxAge: isProd ? '30d' : 0, immutable: isProd, index: false, fallthrough: true }));
+// A file missing from this server's disk (for example after a restart) is served from the storage bucket.
+if (remote.enabled) app.use('/uploads', (req, res, next) => { if (req.method !== 'GET' && req.method !== 'HEAD') return next(); res.set('Cache-Control', 'public, max-age=3600'); return res.redirect(302, remote.publicUrl(req.path)); });
 
 // "Edit this page" shortcut shown to signed-in team members on the public site
 

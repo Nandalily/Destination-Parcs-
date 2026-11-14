@@ -10,6 +10,7 @@ const multer = require('multer');
 const sharp = require('sharp');
 const store = require('./store');
 const content = require('./content');
+const remote = require('./remote');
 
 const ROOT = process.env.UPLOAD_DIR || path.join(__dirname, '..', '..', 'storage', 'uploads');
 const DIRS = { images: path.join(ROOT, 'images'), thumbs: path.join(ROOT, 'thumbs'), videos: path.join(ROOT, 'videos') };
@@ -40,7 +41,7 @@ function sameAs(hash) {
   const m = store.media.find((x) => x.hash === hash);
   if (!m) return null;
   const dir = m.kind === 'image' ? DIRS.images : DIRS.videos;
-  return fs.existsSync(path.join(dir, path.basename(m.url))) ? { ...m, dup: true } : null;
+  return (remote.enabled || fs.existsSync(path.join(dir, path.basename(m.url)))) ? { ...m, dup: true } : null;
 }
 const uid = () => `${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}`;
 const niceName = (n) => String(n || 'Untitled').replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').trim().slice(0, 80) || 'Untitled';
@@ -82,13 +83,19 @@ async function registerImage(file, who) {
   fs.writeFileSync(path.join(DIRS.images, name), big.data);
   const small = await enc(sharp(buf, { animated: false }).rotate().resize({ width: 520, height: 520, fit: 'cover' })).toBuffer();
   fs.writeFileSync(path.join(DIRS.thumbs, name), small);
+  if (remote.enabled) {
+    try { await remote.put(`images/${name}`, path.join(DIRS.images, name)); await remote.put(`thumbs/${name}`, path.join(DIRS.thumbs, name)); } catch (e) {
+      [path.join(DIRS.images, name), path.join(DIRS.thumbs, name)].forEach((f) => { try { fs.unlinkSync(f); } catch (x) { /* ignore */ } });
+      throw e;
+    }
+  }
   return store.media.insert({
     kind: 'image', url: `/uploads/images/${name}`, thumb: `/uploads/thumbs/${name}`,
     title: niceName(file.originalname), size: big.data.length, width: big.info.width, height: big.info.height, by: who || '', hash,
   });
 }
 
-function registerVideo(file, who) {
+async function registerVideo(file, who) {
   const head = Buffer.alloc(12);
   const fd = fs.openSync(file.path, 'r'); fs.readSync(fd, head, 0, 12, 0); fs.closeSync(fd);
   const isMp4 = head.slice(4, 8).toString() === 'ftyp';
@@ -100,6 +107,9 @@ function registerVideo(file, who) {
   const hash = shaFile(file.path);
   const had = sameAs(hash);
   if (had) { fs.unlinkSync(file.path); return had; }
+  if (remote.enabled) {
+    try { await remote.put(`videos/${path.basename(file.path)}`, file.path); } catch (e) { try { fs.unlinkSync(file.path); } catch (x) { /* ignore */ } throw e; }
+  }
   return store.media.insert({
     kind: 'video', hash, url: `/uploads/videos/${path.basename(file.path)}`, thumb: '',
     title: niceName(file.originalname), size: file.size, mime: file.mimetype, by: who || '',
@@ -152,6 +162,10 @@ function scrubUsage(url) {
 }
 
 function remove(rec) {
+  if (remote.enabled && rec.url) {
+    const b = path.basename(rec.url);
+    remote.remove(rec.kind === 'image' ? [`images/${b}`, `thumbs/${b}`] : rec.kind === 'video' ? [`videos/${b}`] : []);
+  }
   if (rec.kind === 'image') {
     [path.join(DIRS.images, path.basename(rec.url)), path.join(DIRS.thumbs, path.basename(rec.url))].forEach((f) => { try { fs.unlinkSync(f); } catch (e) { /* already gone */ } });
   } else if (rec.kind === 'video') {

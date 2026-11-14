@@ -43,7 +43,7 @@ router.post('/upload', (req, res) => {
     const out = []; const errors = [];
     for (const f of req.files || []) {
       try {
-        const rec = f.mimetype.startsWith('image/') ? await uploads.registerImage(f, res.locals.adminUser.username) : uploads.registerVideo(f, res.locals.adminUser.username);
+        const rec = f.mimetype.startsWith('image/') ? await uploads.registerImage(f, res.locals.adminUser.username) : await uploads.registerVideo(f, res.locals.adminUser.username);
         out.push({ mid: rec.id, kind: rec.kind, linkKind: '', vid: '', url: rec.url, thumb: rec.thumb, title: rec.title, dup: !!rec.dup });
       } catch (e) { errors.push(e.expose ? e.message : `"${f.originalname}" could not be saved.`); }
     }

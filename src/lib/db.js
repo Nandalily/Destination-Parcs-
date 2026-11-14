@@ -10,6 +10,8 @@
  * database in order, with retries. The database is the permanent copy.
  * Run ONE Node process per database (the normal setup on cPanel).
  */
+// PostgreSQL (for example Supabase) is used when DATABASE_URL starts with postgres://
+if (/^postgres(ql)?:/i.test(process.env.DATABASE_URL || '')) { module.exports = require('./db-pg'); return; }
 const mysql = require('mysql2/promise');
 
 function config() {
