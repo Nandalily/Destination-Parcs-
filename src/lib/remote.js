@@ -11,7 +11,8 @@ const BASE = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = process.env.SUPABASE_SERVICE_KEY || '';
 const BUCKET = (process.env.SUPABASE_BUCKET || 'uploads').replace(/[^a-z0-9_-]/gi, '');
 const enabled = !!(BASE && KEY);
-const head = () => ({ Authorization: `Bearer ${KEY}`, apikey: KEY });
+// Legacy service_role keys (start with eyJ) go in both headers. New sb_secret_ keys go in apikey only.
+const head = () => (KEY.startsWith('sb_') ? { apikey: KEY } : { Authorization: `Bearer ${KEY}`, apikey: KEY });
 const rel = (p) => String(p).replace(/^\/?uploads\//, '').replace(/^\/+/, '');
 const publicUrl = (p) => `${BASE}/storage/v1/object/public/${BUCKET}/${rel(p).split('/').map(encodeURIComponent).join('/')}`;
 const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', avif: 'image/avif', mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime' };
