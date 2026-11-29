@@ -1,5 +1,5 @@
 'use strict';
-// The link cards on the Plan Your Visit and Corporate & Events pages. The admin can change the
+// The link cards on the Plan Your Visit and Events pages. The admin can change the
 // title, text and picture of each one (kept in pages.hubs, keyed by the card's link).
 const data = require('./data');
 

@@ -8,6 +8,13 @@
 @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/playfair-display-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/playfair-display-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/playfair-display-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Asap"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/asap-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Asap"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/asap-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Asap"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/asap-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Asap"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/asap-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Asap"; font-style: italic; font-weight: 300; font-display: swap; src: url("/fonts/asap-latin-300-italic.woff2") format("woff2"); }
+@font-face { font-family: "Asap"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/asap-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Asap"; font-style: italic; font-weight: 600; font-display: swap; src: url("/fonts/asap-latin-600-italic.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/inter-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/inter-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/inter-latin-600-normal.woff2") format("woff2"); }
@@ -31,7 +38,7 @@
   --danger: #9b2c2c;
 
   --serif: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --sans: "Inter", "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: "Asap", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --r-sm: 10px;
   --r: 18px;
@@ -818,3 +825,86 @@ a.more__title:hover { color: var(--leaf); }
 .tile--pic > span { position: relative; z-index: 2; }
 .tile--pic::after { display: none; }
 .tile--pic, .tile--pic:hover { color: #fff; }
+
+/* Festive season overview tiles (home) */
+.festive { background: var(--cream-2); }
+.festive__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.ftile { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 12px; text-decoration: none; color: inherit; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; }
+.ftile:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.ftile__media { flex: 0 0 96px; height: 96px; border-radius: var(--r-sm); overflow: hidden; background: var(--mist); display: block; }
+.ftile__media img, .ftile__media > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ftile__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ftile__name { font: 600 1.05rem var(--serif); color: var(--forest); }
+.ftile__meta { display: flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--bronze); }
+.ftile__meta .icon { width: 14px; }
+.ftile__inc { font-size: .85rem; color: var(--ink-soft); }
+.festive__all { margin-top: 28px; }
+
+@media (max-width: 640px) { .festive__grid { grid-template-columns: 1fr; } }
+
+/* White footer */
+.site-footer { background: #fff; color: var(--ink-soft); border-top: 1px solid var(--line); }
+.footer__curve { display: none; }
+.footer__tag { color: var(--bronze); }
+.footer__h { color: var(--forest); }
+.footer__contact a, .footer__links a { color: var(--ink); }
+.footer__contact a:hover, .footer__links a:hover { color: var(--bronze); }
+.footer__contact .icon { color: var(--bronze); }
+.footer__bar { border-top: 1px solid var(--line); color: var(--ink-soft); }
+.footer__bar a { color: var(--ink-soft); }
+.map-link { color: var(--forest); }
+.social a { border-color: var(--line); color: var(--forest); }
+.social a:hover { background: var(--gold); color: var(--forest); border-color: var(--gold); }
+.site-footer .form--dark label { color: var(--ink-soft); }
+.site-footer .form--dark input, .site-footer .form--dark textarea { background: var(--cream); border-color: var(--line); color: var(--ink); }
+.site-footer .form--dark input::placeholder { color: #8a968f; }
+.festive .section__head .eyebrow { text-align: center; }
+@media (max-width: 980px) { .festive__grid { grid-template-columns: 1fr; } }
+
+/* ---- Food & Drinks menu ---- */
+.fmenu__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 8px 0 28px; }
+.fmenu__group h3 { font-size: 1.3rem; padding-bottom: 8px; margin: 0 0 6px; border-bottom: 2px solid var(--line); color: var(--forest); }
+.fmenu__list { list-style: none; margin: 0; padding: 0; }
+.fmenu__list li { padding: 11px 0; border-bottom: 1px dashed var(--line); }
+.fmenu__list li:last-child { border-bottom: 0; }
+.fmenu__row { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.fmenu__row strong { color: var(--ink); }
+.fmenu__list small { display: block; color: var(--ink-soft); margin-top: 2px; }
+.fmenu__veg { font-style: normal; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--leaf, #2d7a3e); border: 1px solid currentColor; border-radius: 99px; padding: 1px 8px; }
+.fmenu__price { margin-left: auto; font-weight: 600; color: var(--bronze, #8a5a2b); }
+.fmenu__plans-h { margin: 8px 0 10px; }
+.fmenu__plans { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 8px; }
+.fmenu__plans li { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; }
+.fmenu__plans strong { color: var(--forest); min-width: 150px; }
+.fmenu__plans span { color: var(--ink-soft); }
+
+/* ---- Announcements strip: big flyers that fit, moving like the words */
+.notices__flyers { overflow: hidden; padding: clamp(26px, 3.5vw, 48px) 0 14px; }
+.nflyers__track { display: flex; width: max-content; animation: nflyers-run 110s linear infinite; }
+.notices__flyers:hover .nflyers__track, .notices__flyers:focus-within .nflyers__track { animation-play-state: paused; }
+.nflyers__list { display: flex; flex-shrink: 0; margin: 0; padding: 0; list-style: none; }
+.nflyers__list li { flex: none; width: clamp(300px, 34vw, 520px); padding-left: clamp(14px, 2vw, 28px); box-sizing: content-box; }
+.nflyer { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, .35); background: rgba(255, 255, 255, .06); transition: transform .2s; }
+.nflyer:hover { transform: translateY(-4px); }
+.nflyer img { display: block; width: 100%; height: auto; object-fit: contain; }
+.notices__more { text-align: center; margin: 0; padding: 22px 16px 34px; }
+@keyframes nflyers-run { to { transform: translateX(-50%); } }
+@media (max-width: 820px) { .nflyers__list li { width: 78vw; max-width: 400px; } .nflyers__track { animation-duration: 80s; } }
+@media (prefers-reduced-motion: reduce) { .nflyers__track { animation: none; width: auto; } .notices__flyers { overflow-x: auto; } .nflyers__list[aria-hidden] { display: none; } }
+
+/* ---- Festive offers (Seasonal Breaks page) */
+.festive-offers { background: var(--cream-2, #f4efe3); }
+.fo-intro { display: grid; grid-template-columns: minmax(240px, 400px) 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; margin-bottom: clamp(32px, 5vw, 56px); }
+.fo-intro__img img, .fo-card__img img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .18); }
+.fo-dates { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--forest); margin: 0 0 10px; }
+.fo-dates .icon { width: 18px; color: var(--bronze, #8a5a2b); }
+.fo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(20px, 3vw, 32px); }
+.fo-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.fo-card__img { display: block; background: var(--forest); }
+.fo-card__img img { border-radius: 0; box-shadow: none; }
+.fo-card__body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.fo-card__body h3 { margin: 0 0 4px; font-size: 1.4rem; }
+.fo-price { font-size: 1.15rem; font-weight: 700; color: var(--bronze, #8a5a2b); margin: 0 0 8px; }
+.fo-card .ticks { margin: 4px 0 18px; }
+.fo-card .btn-row { margin-top: auto; }
+@media (max-width: 760px) { .fo-intro { grid-template-columns: 1fr; } .fo-intro__img { max-width: 420px; margin-inline: auto; } }

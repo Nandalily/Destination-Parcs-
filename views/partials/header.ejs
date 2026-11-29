@@ -38,9 +38,9 @@
             </div>
           </li>
           <% } else { %>
-          <li class="nav__item <%= activeNav === item.key ? 'is-active' : '' %>">
+          <li class="nav__item <%= activeNav === item.key || (item.alsoActive || []).indexOf(activeNav) >= 0 ? 'is-active' : '' %>">
             <a class="nav__link" href="<%= item.href %>"><%= item.label %></a>
-            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-<%= item.key %>" aria-label="Show <%= item.label %> links"><%- icon('chevron-down') %></button>
+            <% if (item.links && item.links.length) { %><button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-<%= item.key %>" aria-label="Show <%= item.label %> links"><%- icon('chevron-down') %></button>
             <div class="menu" id="menu-<%= item.key %>">
               <ul>
                 <% item.links.forEach(function (l) { %>
@@ -58,6 +58,7 @@
                 <% }) %>
               </ul>
             </div>
+            <% } %>
           </li>
           <% } %>
         <% }) %>
@@ -65,6 +66,7 @@
     </nav>
 
     <div class="header__actions">
+      <a class="icon-btn" href="/plan-your-visit#profile" aria-label="<%= user ? 'Your profile' : 'Sign in or create an account' %>" title="<%= user ? 'Your profile' : 'Sign in' %>"><%- icon('user') %></a>
       <a class="icon-btn" href="/trip" aria-label="My trip (<%= trip.length %> activities)" title="My trip">
         <%- icon('bookmark') %><% if (trip.length) { %><span class="icon-btn__count" data-trip-count><%= trip.length %></span><% } else { %><span class="icon-btn__count" data-trip-count hidden>0</span><% } %>
       </a>

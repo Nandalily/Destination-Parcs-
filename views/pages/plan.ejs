@@ -1,8 +1,49 @@
 <%- include('../partials/page-hero', { title: 'Plan Your Visit', eyebrow: 'Before you come', crumbs: [['Plan Your Visit']], image: media.page('plan') }) %>
 <section class="section"><div class="container">
-  <div class="grid grid--2">
-    <% hubCards('plan').forEach(function (c) { %>
-      <%- include('../partials/hub-card', { c: c, more: 'Read more' }) %>
-    <% }) %>
+  <nav class="subnav" aria-label="On this page"><a href="#get-there">How to get there</a><a href="#bring">What to bring</a><a href="#expect">What to expect</a><a href="#hours">Opening hours</a><a href="#safety">Safety tips</a><a href="#faqs">FAQs</a><a href="#contact">Contact &amp; directions</a><a href="#profile">Your profile</a></nav>
+
+  <div class="grid grid--2 first-grid">
+    <section id="get-there" class="panel"><span class="panel__icon"><%- icon('map-pin') %></span><h2>How to get there</h2><% p.getThere.forEach(function (t) { %><p><%= t %></p><% }) %><a class="link-arrow" href="#contact">Directions <%- icon('arrow-right') %></a></section>
+    <section id="bring" class="panel"><span class="panel__icon"><%- icon('briefcase') %></span><h2>What to bring</h2><ul class="ticks"><% p.bring.forEach(function (t) { %><li><%- icon('check') %><%= t %></li><% }) %></ul></section>
+    <section id="expect" class="panel"><span class="panel__icon"><%- icon('star') %></span><h2>What to expect</h2><ul class="ticks"><% p.expect.forEach(function (t) { %><li><%- icon('check') %><%= t %></li><% }) %></ul></section>
+    <section id="hours" class="panel"><span class="panel__icon"><%- icon('clock') %></span><h2>Opening hours</h2><p><%= site.contact.hours || p.hours %></p></section>
   </div>
+  <section id="safety" class="block panel panel--wide"><span class="panel__icon"><%- icon('shield') %></span><h2>Safety tips</h2><ul class="ticks"><% p.safety.forEach(function (t) { %><li><%- icon('check') %><%= t %></li><% }) %></ul></section>
+  <section id="faqs" class="block"><header class="section__head"><p class="eyebrow">FAQs</p><h2>Questions we hear a lot</h2></header>
+    <div class="faq"><% p.faqs.forEach(function (f) { %><details><summary><%= f.q %><%- icon('chevron-down') %></summary><p><%= f.a %></p></details><% }) %></div>
+  </section>
+
+  <div id="contact" class="block two-col" style="scroll-margin-top:110px">
+    <div>
+      <p class="eyebrow">Find us</p><h2>The Farm, Katuulo</h2>
+      <ul class="contact-list">
+        <li><%- icon('map-pin') %><span><strong>Address</strong><%= site.contact.address %></span></li>
+        <% if (site.contact.phone) { %><li><%- icon('phone') %><span><strong>Phone</strong><a href="tel:<%= site.contact.phone.replace(/\s/g,'') %>"><%= site.contact.phone %></a></span></li><% } %>
+        <li><%- icon('mail') %><span><strong>Email</strong><% if (site.contact.email) { %><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a><% } else { %>Use the form to reach us<% } %></span></li>
+        <li><%- icon('clock') %><span><strong>Opening hours</strong><%= site.contact.hours || 'To be confirmed. Please contact us before travelling.' %></span></li>
+      </ul>
+      <p class="btn-row"><a class="btn btn--leaf" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=<%= encodeURIComponent(site.mapSearchQuery) %>">Open in maps</a><a class="btn btn--ghost" href="/gallery">Photo &amp; video gallery</a></p>
+      <% if (site.mapEmbed.lat && site.mapEmbed.lng) { %>
+        <iframe class="map-embed" title="Map of The Farm" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=<%= site.mapEmbed.lng - 0.02 %>%2C<%= site.mapEmbed.lat - 0.012 %>%2C<%= site.mapEmbed.lng + 0.02 %>%2C<%= site.mapEmbed.lat + 0.012 %>&amp;layer=mapnik&amp;marker=<%= site.mapEmbed.lat %>%2C<%= site.mapEmbed.lng %>"></iframe>
+      <% } %>
+      <h3>Directions</h3>
+      <p>The Farm is in Katuulo, along Bujuuko-Mityana Road. Look for the Destination Parcs signboard at the entrance.</p>
+    </div>
+    <div><h2>Send us a message</h2><%- include('../partials/enquiry', { topic: 'Plan your visit', back: '/plan-your-visit#contact' }) %></div>
+  </div>
+
+  <section id="profile" class="block panel panel--wide" style="scroll-margin-top:110px">
+    <span class="panel__icon"><%- icon('user') %></span>
+    <% if (user) { %>
+      <h2>Hello, <%= user.name.split(' ')[0] %></h2>
+      <p>See your bookings, ask for a change, or pick up your saved trip.</p>
+      <p class="btn-row"><a class="btn btn--leaf" href="/account/bookings">My bookings</a><a class="btn btn--ghost" href="/trip">My trip</a><a class="btn btn--gold" href="/book">Book Now</a></p>
+      <form method="post" action="/account/signout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button type="submit" class="link-arrow">Sign out</button></form>
+    <% } else { %>
+      <h2>Your profile</h2>
+      <p>Create an account to see your bookings in one place and ask us for changes.</p>
+      <p class="btn-row"><a class="btn btn--leaf" href="/account/signin">Sign in</a><a class="btn btn--ghost" href="/account/register">Create an account</a><a class="btn btn--ghost" href="/trip">My trip</a></p>
+    <% } %>
+  </section>
 </div></section>
+<%- include('../partials/cta-band', { title: 'All set?', text: 'Choose your dates and tell us who is coming.', primary: ['Book Now', '/book'], secondary: ['Browse activities', '/things-to-do'] }) %>

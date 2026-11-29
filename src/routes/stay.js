@@ -3,10 +3,11 @@ const express = require('express');
 const d = require('../lib/data');
 
 const router = express.Router();
-const base = { activeNav: 'stay' };
+const base = { activeNav: 'destinations' };
 const bookable = () => d.stayOptions.filter((s) => s.units > 0);
 
-router.get('/', (req, res) => res.render('pages/stay', { ...base, pageTitle: 'Accommodation', options: bookable() }));
+// Accommodation now lives on the Destinations page; keep the old address working.
+router.get('/', (req, res) => res.redirect(301, '/destinations#stay'));
 router.get('/rooms', (req, res) => res.render('pages/rooms', { ...base, pageTitle: 'Room Types & Rates', options: bookable().filter((s) => s.kind === 'room') }));
 router.get('/availability', (req, res) => {
   const list = bookable();

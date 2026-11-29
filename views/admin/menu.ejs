@@ -1,0 +1,28 @@
+<p class="muted">These dishes appear on the Food &amp; Drinks page and as optional picks in Step 3 of the booking form. The starter list is a sample, so edit it to match what you really serve. Set a dish to Hidden to take it off without losing it, or Delete to remove it. Use the empty rows at the bottom to add dishes.</p>
+<form class="ad-edit" method="post" action="/admin/menu" data-dirty-guard>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="ad-edit__main">
+    <% const blank = []; for (let i = 0; i < blanks; i++) blank.push({ slug: '', name: '', category: 'Lunch', blurb: '', price: '', vegetarian: false, active: true }); %>
+    <% items.concat(blank).forEach(function (m) { %>
+    <section class="ad-card">
+      <h2><%= m.name || 'Add a new dish' %></h2>
+      <input type="hidden" name="slug" value="<%= m.slug %>">
+      <div class="grid3">
+        <label class="f"><span>Dish name</span><input name="name" value="<%= m.name %>" maxlength="90" placeholder="Luwombo"></label>
+        <label class="f"><span>Category</span><select name="category"><% cats.forEach(function (c) { %><option <%= m.category === c ? 'selected' : '' %>><%= c %></option><% }) %></select></label>
+        <label class="f"><span>Price (shown as text)</span><input name="price" value="<%= m.price || '' %>" maxlength="60" placeholder="UGX 15,000"></label>
+      </div>
+      <label class="f"><span>Short description</span><input name="blurb" value="<%= m.blurb || '' %>" maxlength="200"></label>
+      <div class="grid2">
+        <label class="f"><span>Vegetarian?</span><select name="veg"><option value="no" <%= m.vegetarian ? '' : 'selected' %>>Not marked</option><option value="yes" <%= m.vegetarian ? 'selected' : '' %>>Vegetarian</option></select></label>
+        <label class="f"><span>Status</span><select name="state"><option value="shown" <%= m.active !== false ? 'selected' : '' %>>Shown</option><option value="hidden" <%= m.active === false ? 'selected' : '' %>>Hidden</option><option value="delete">Delete</option></select></label>
+      </div>
+    </section>
+    <% }) %>
+  </div>
+  <aside class="ad-edit__side"><div class="ad-card ad-sticky">
+    <h2>Publish</h2>
+    <button class="btn btn--leaf btn--block" type="submit"><%- icon('check') %>Save food menu</button>
+    <a class="btn btn--ghost btn--block" href="/admin/meals">Meal plans</a>
+  </div></aside>
+</form>

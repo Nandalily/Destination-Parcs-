@@ -1,6 +1,6 @@
 <%- include('../partials/page-hero', { title: 'My bookings', eyebrow: 'Hello, ' + user.name.split(' ')[0], crumbs: [['My bookings']] }) %>
 <section class="section"><div class="container">
-  <nav class="subnav" aria-label="Account"><a href="/account/bookings" aria-current="page">Bookings</a><a href="/account/details">Saved details</a><a href="/book">New booking</a></nav>
+  <nav class="subnav" aria-label="Account"><a href="/account/bookings" aria-current="page">Bookings</a><a href="/book">New booking</a></nav>
   <h2>Upcoming</h2>
   <% if (upcoming.length) { %>
     <div class="blist"><% upcoming.forEach(function (b) { %><%- include('../partials/booking-row', { b: b }) %><% }) %></div>

@@ -14,6 +14,7 @@
       <h2>Announcements strip</h2>
       <label class="chk"><input type="checkbox" name="noticeShow" <%= (p.announcements ? p.announcements.show !== false : true) ? 'checked' : '' %>>Show the strip on the home page</label>
       <label class="f"><span>Announcements (one per line, up to 10)</span><textarea name="noticeItems" rows="5" maxlength="1200"><%= (p.announcements ? p.announcements.items : ['Now booking breaks at The Farm, Katuulo', 'Christmas and New Year breaks are open for planning', 'Group, school and corporate visits: send us an enquiry']).join('\n') %></textarea></label>
+      <%- include('../partials/admin-media-field', { name: 'noticeImages', mode: 'images', label: 'Flyers shown big in the strip (click to open the Seasonal Breaks offers)', value: (p.announcements && Array.isArray(p.announcements.images)) ? p.announcements.images : ['/images/festive/flyer-1.jpg', '/images/festive/flyer-2.jpg', '/images/festive/flyer-3.jpg'] }) %>
     </section>
 
     <section class="ad-card">

@@ -1,0 +1,25 @@
+<% if (errors.length) { %><div class="ad-error" role="alert"><strong>Please fix:</strong><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div><% } %>
+<p class="muted">These are the meal plans guests choose from in Step 3 of the booking form. Leave the price blank if you quote it by message. Set a plan to Hidden to take it off the form without losing it, or Delete to remove it. Use the empty row at the bottom to add a new plan.</p>
+<form class="ad-edit" method="post" action="/admin/meals" data-dirty-guard>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="ad-edit__main">
+    <% items.concat([{ slug: '', name: '', blurb: '', price: '', when: 'any', active: true }]).forEach(function (m, i) { %>
+    <section class="ad-card">
+      <h2><%= m.name || 'Add a new meal plan' %></h2>
+      <input type="hidden" name="slug" value="<%= m.slug %>">
+      <label class="f"><span>Name</span><input name="name" value="<%= m.name %>" maxlength="80" placeholder="Half board"></label>
+      <label class="f"><span>Short description</span><input name="blurb" value="<%= m.blurb || '' %>" maxlength="200" placeholder="Breakfast and dinner each day"></label>
+      <div class="grid3">
+        <label class="f"><span>Price (shown as text)</span><input name="price" value="<%= m.price || '' %>" maxlength="80" placeholder="UGX 60,000 per person per day"></label>
+        <label class="f"><span>Offered for</span><select name="when"><% whens.forEach(function (w) { %><option value="<%= w[0] %>" <%= (m.when || 'any') === w[0] ? 'selected' : '' %>><%= w[1] %></option><% }) %></select></label>
+        <label class="f"><span>Status</span><select name="state"><option value="shown" <%= m.active !== false ? 'selected' : '' %>>Shown</option><option value="hidden" <%= m.active === false ? 'selected' : '' %>>Hidden</option><option value="delete">Delete</option></select></label>
+      </div>
+    </section>
+    <% }) %>
+  </div>
+  <aside class="ad-edit__side"><div class="ad-card ad-sticky">
+    <h2>Publish</h2>
+    <button class="btn btn--leaf btn--block" type="submit"><%- icon('check') %>Save meal plans</button>
+    <a class="btn btn--ghost btn--block" href="/admin">Back to dashboard</a>
+  </div></aside>
+</form>

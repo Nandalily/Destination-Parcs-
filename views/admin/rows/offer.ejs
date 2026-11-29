@@ -1,0 +1,14 @@
+<div class="rep__row" data-rep-row>
+  <input type="hidden" name="<%= prefix %>[<%= i %>][key]" value="<%= r.key || '' %>">
+  <div class="rep__fields">
+    <div class="grid2">
+      <label class="f"><span>Offer name</span><input name="<%= prefix %>[<%= i %>][name]" value="<%= r.name || '' %>" maxlength="60" placeholder="Christmas Special"></label>
+      <label class="f"><span>Price (as you want it shown)</span><input name="<%= prefix %>[<%= i %>][price]" value="<%= r.price || '' %>" maxlength="80" placeholder="UGX 1,750,000 / couple"></label>
+    </div>
+    <label class="f"><span>Dates</span><input name="<%= prefix %>[<%= i %>][dates]" value="<%= r.dates || '' %>" maxlength="90" placeholder="23 to 26 December 2026"></label>
+    <label class="f"><span>What is included (one per line)</span><textarea name="<%= prefix %>[<%= i %>][details]" rows="6" maxlength="1500"><%= (r.details || []).join('\n') %></textarea></label>
+    <label class="chk"><input type="checkbox" name="<%= prefix %>[<%= i %>][show]" <%= r.show !== false ? 'checked' : '' %>>Show this offer on the site</label>
+    <%- include('../../partials/admin-media-field', { name: prefix + '[' + i + '][image]', mode: 'image', label: 'Flyer picture', value: r.image || '' }) %>
+  </div>
+  <%- include('ctl') %>
+</div>

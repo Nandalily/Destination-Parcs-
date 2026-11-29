@@ -17,7 +17,7 @@ router.get('/', (req, res) => {
 });
 
 const groupPage = (title, lead, key, extra = {}) => (req, res) => {
-  res.render('pages/break-group', { ...base, pageTitle: title, lead, list: hydrateList(d.breaks[key]), ...extra });
+  res.render('pages/break-group', { ...base, pageTitle: title, lead, list: hydrateList(d.breaks[key]), ...extra, festive: key === 'seasonal' ? d.festive : null });
 };
 router.get('/seasonal', groupPage('Seasonal Breaks', 'Festive and special-occasion breaks timed around the calendar.', 'seasonal', { eyebrow: 'Seasonal' }));
 router.get('/family', groupPage('Family & Child-Friendly Breaks', 'Easy, flexible breaks for families and parents with young children.', 'other', { eyebrow: 'Family' }));

@@ -21,7 +21,11 @@
       "bookable": true,
       "confirmed": false,
       "blurb": "Comfortable rooms at The Farm, ideal for couples, families and retreat delegates.",
-      "features": ["Private bathroom", "Breakfast available", "Short walk to activities"]
+      "features": [
+        "Private bathroom",
+        "Breakfast available",
+        "Short walk to activities"
+      ]
     },
     {
       "slug": "family-cottages",
@@ -33,7 +37,11 @@
       "bookable": true,
       "confirmed": false,
       "blurb": "More space for families and small groups travelling together.",
-      "features": ["Multiple sleeping areas", "Sitting area", "Close to the children's activities"]
+      "features": [
+        "Multiple sleeping areas",
+        "Sitting area",
+        "Close to the children's activities"
+      ]
     },
     {
       "slug": "glamping-tents",
@@ -45,7 +53,11 @@
       "bookable": true,
       "confirmed": false,
       "blurb": "Sleep among the trees in a furnished tent, with the comfort of a real bed.",
-      "features": ["Real beds", "Shaded setting", "Near the campfire area"]
+      "features": [
+        "Real beds",
+        "Shaded setting",
+        "Near the campfire area"
+      ]
     },
     {
       "slug": "camping",
@@ -57,7 +69,236 @@
       "bookable": true,
       "confirmed": false,
       "blurb": "Pitch a tent in the open camping area and share the campfire.",
-      "features": ["Open camping area", "Shared washrooms", "Campfire access"]
+      "features": [
+        "Open camping area",
+        "Shared washrooms",
+        "Campfire access"
+      ]
     }
-  ]
+  ],
+  "meals": [
+    {
+      "slug": "self-catering",
+      "name": "Self-catering",
+      "blurb": "No meals included. Bring your own food or buy on site.",
+      "price": "",
+      "when": "any",
+      "active": true
+    },
+    {
+      "slug": "day-lunch",
+      "name": "Lunch included",
+      "blurb": "A hot lunch for everyone in your party during your day visit.",
+      "price": "",
+      "when": "day",
+      "active": true
+    },
+    {
+      "slug": "breakfast",
+      "name": "Bed and breakfast",
+      "blurb": "Breakfast each morning of your stay.",
+      "price": "",
+      "when": "overnight",
+      "active": true
+    },
+    {
+      "slug": "half-board",
+      "name": "Half board",
+      "blurb": "Breakfast and dinner each day of your stay.",
+      "price": "",
+      "when": "overnight",
+      "active": true
+    },
+    {
+      "slug": "full-board",
+      "name": "Full board",
+      "blurb": "Breakfast, lunch and dinner each day of your stay.",
+      "price": "",
+      "when": "overnight",
+      "active": true
+    }
+  ],
+  "menu": [
+    {
+      "slug": "rolex",
+      "name": "Rolex",
+      "category": "Breakfast",
+      "blurb": "Chapati rolled with a fried egg, tomato and cabbage.",
+      "price": "",
+      "vegetarian": true,
+      "active": true
+    },
+    {
+      "slug": "katogo",
+      "name": "Katogo",
+      "category": "Breakfast",
+      "blurb": "Matooke cooked with beef or vegetables, served hot.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    },
+    {
+      "slug": "millet-porridge",
+      "name": "Millet porridge",
+      "category": "Breakfast",
+      "blurb": "Warm millet porridge, lightly sweetened.",
+      "price": "",
+      "vegetarian": true,
+      "active": true
+    },
+    {
+      "slug": "fresh-fruit-platter",
+      "name": "Fresh fruit platter",
+      "category": "Breakfast",
+      "blurb": "Seasonal fruit from the farm and local markets.",
+      "price": "",
+      "vegetarian": true,
+      "active": true
+    },
+    {
+      "slug": "eggs-toast-and-tea-or-coffee",
+      "name": "Eggs, toast and tea or coffee",
+      "category": "Breakfast",
+      "blurb": "Eggs your way, toast, and a hot drink.",
+      "price": "",
+      "vegetarian": true,
+      "active": true
+    },
+    {
+      "slug": "matooke-with-groundnut-sauce",
+      "name": "Matooke with groundnut sauce",
+      "category": "Lunch",
+      "blurb": "Steamed matooke with a rich groundnut sauce.",
+      "price": "",
+      "vegetarian": true,
+      "active": true
+    },
+    {
+      "slug": "posho-and-beans",
+      "name": "Posho and beans",
+      "category": "Lunch",
+      "blurb": "Maize meal with slow-cooked beans and greens.",
+      "price": "",
+      "vegetarian": true,
+      "active": true
+    },
+    {
+      "slug": "grilled-tilapia-with-chips",
+      "name": "Grilled tilapia with chips",
+      "category": "Lunch",
+      "blurb": "Whole grilled tilapia, chips and kachumbari.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    },
+    {
+      "slug": "chicken-and-rice",
+      "name": "Chicken and rice",
+      "category": "Lunch",
+      "blurb": "Roast chicken pieces with rice and vegetables.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    },
+    {
+      "slug": "luwombo",
+      "name": "Luwombo",
+      "category": "Dinner",
+      "blurb": "Chicken or beef stew steamed in banana leaves, served with rice or matooke.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    },
+    {
+      "slug": "goat-stew-with-pilau",
+      "name": "Goat stew with pilau",
+      "category": "Dinner",
+      "blurb": "Tender goat stew with spiced pilau rice.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    },
+    {
+      "slug": "vegetable-curry-with-chapati",
+      "name": "Vegetable curry with chapati",
+      "category": "Dinner",
+      "blurb": "A mild vegetable curry served with fresh chapati.",
+      "price": "",
+      "vegetarian": true,
+      "active": true
+    },
+    {
+      "slug": "samosas",
+      "name": "Samosas",
+      "category": "Snacks",
+      "blurb": "Crisp pastries with a meat or vegetable filling.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    },
+    {
+      "slug": "roasted-maize",
+      "name": "Roasted maize",
+      "category": "Snacks",
+      "blurb": "Maize roasted over the campfire.",
+      "price": "",
+      "vegetarian": true,
+      "active": true
+    },
+    {
+      "slug": "chapati-and-tea",
+      "name": "Chapati and tea",
+      "category": "Snacks",
+      "blurb": "Soft chapati with a hot cup of tea.",
+      "price": "",
+      "vegetarian": true,
+      "active": true
+    },
+    {
+      "slug": "fresh-passion-fruit-juice",
+      "name": "Fresh passion fruit juice",
+      "category": "Drinks",
+      "blurb": "Pressed from fresh passion fruit.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    },
+    {
+      "slug": "ugandan-coffee",
+      "name": "Ugandan coffee",
+      "category": "Drinks",
+      "blurb": "Freshly brewed local coffee.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    },
+    {
+      "slug": "masala-tea",
+      "name": "Masala tea",
+      "category": "Drinks",
+      "blurb": "Spiced milk tea.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    },
+    {
+      "slug": "mineral-water",
+      "name": "Mineral water",
+      "category": "Drinks",
+      "blurb": "Still bottled water.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    },
+    {
+      "slug": "soft-drinks",
+      "name": "Soft drinks",
+      "category": "Drinks",
+      "blurb": "Assorted sodas.",
+      "price": "",
+      "vegetarian": false,
+      "active": true
+    }
+  ],
+  "_menuNote": "SAMPLE MENU. Edit it in Admin > Food menu to match what you really serve."
 }

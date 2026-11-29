@@ -1,0 +1,5 @@
+Update 32: Meal plans on the booking form
+
+REVERT: copy the files from the backup-meals folder back over these paths, delete views/admin/meals.ejs, restart.
+Meal data saved from the admin lives inside the Stay content (key "meals"), so Admin > History & revert also undoes any edit.
+Old bookings are unaffected (they simply show Self-catering).

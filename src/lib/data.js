@@ -31,6 +31,18 @@ const DURATION_BASE = [
   { slug: 'week-stay', name: 'Week Stay', nights: [5, 6, 7] },
 ];
 
+const DEFAULT_MEALS = [
+  { slug: 'self-catering', name: 'Self-catering', blurb: 'No meals included. Bring your own food or buy on site.', price: '', when: 'any', active: true },
+  { slug: 'day-lunch', name: 'Lunch included', blurb: 'A hot lunch for everyone in your party during your day visit.', price: '', when: 'day', active: true },
+  { slug: 'breakfast', name: 'Bed and breakfast', blurb: 'Breakfast each morning of your stay.', price: '', when: 'overnight', active: true },
+  { slug: 'half-board', name: 'Half board', blurb: 'Breakfast and dinner each day of your stay.', price: '', when: 'overnight', active: true },
+  { slug: 'full-board', name: 'Full board', blurb: 'Breakfast, lunch and dinner each day of your stay.', price: '', when: 'overnight', active: true },
+];
+
+const FESTIVE_DEFAULT = require('./festive-defaults');
+const MENU_CATEGORIES = ['Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Drinks'];
+const DEFAULT_MENU = [{"slug": "rolex", "name": "Rolex", "category": "Breakfast", "blurb": "Chapati rolled with a fried egg, tomato and cabbage.", "price": "", "vegetarian": true, "active": true}, {"slug": "katogo", "name": "Katogo", "category": "Breakfast", "blurb": "Matooke cooked with beef or vegetables, served hot.", "price": "", "vegetarian": false, "active": true}, {"slug": "millet-porridge", "name": "Millet porridge", "category": "Breakfast", "blurb": "Warm millet porridge, lightly sweetened.", "price": "", "vegetarian": true, "active": true}, {"slug": "fresh-fruit-platter", "name": "Fresh fruit platter", "category": "Breakfast", "blurb": "Seasonal fruit from the farm and local markets.", "price": "", "vegetarian": true, "active": true}, {"slug": "eggs-toast-and-tea-or-coffee", "name": "Eggs, toast and tea or coffee", "category": "Breakfast", "blurb": "Eggs your way, toast, and a hot drink.", "price": "", "vegetarian": true, "active": true}, {"slug": "matooke-with-groundnut-sauce", "name": "Matooke with groundnut sauce", "category": "Lunch", "blurb": "Steamed matooke with a rich groundnut sauce.", "price": "", "vegetarian": true, "active": true}, {"slug": "posho-and-beans", "name": "Posho and beans", "category": "Lunch", "blurb": "Maize meal with slow-cooked beans and greens.", "price": "", "vegetarian": true, "active": true}, {"slug": "grilled-tilapia-with-chips", "name": "Grilled tilapia with chips", "category": "Lunch", "blurb": "Whole grilled tilapia, chips and kachumbari.", "price": "", "vegetarian": false, "active": true}, {"slug": "chicken-and-rice", "name": "Chicken and rice", "category": "Lunch", "blurb": "Roast chicken pieces with rice and vegetables.", "price": "", "vegetarian": false, "active": true}, {"slug": "luwombo", "name": "Luwombo", "category": "Dinner", "blurb": "Chicken or beef stew steamed in banana leaves, served with rice or matooke.", "price": "", "vegetarian": false, "active": true}, {"slug": "goat-stew-with-pilau", "name": "Goat stew with pilau", "category": "Dinner", "blurb": "Tender goat stew with spiced pilau rice.", "price": "", "vegetarian": false, "active": true}, {"slug": "vegetable-curry-with-chapati", "name": "Vegetable curry with chapati", "category": "Dinner", "blurb": "A mild vegetable curry served with fresh chapati.", "price": "", "vegetarian": true, "active": true}, {"slug": "samosas", "name": "Samosas", "category": "Snacks", "blurb": "Crisp pastries with a meat or vegetable filling.", "price": "", "vegetarian": false, "active": true}, {"slug": "roasted-maize", "name": "Roasted maize", "category": "Snacks", "blurb": "Maize roasted over the campfire.", "price": "", "vegetarian": true, "active": true}, {"slug": "chapati-and-tea", "name": "Chapati and tea", "category": "Snacks", "blurb": "Soft chapati with a hot cup of tea.", "price": "", "vegetarian": true, "active": true}, {"slug": "fresh-passion-fruit-juice", "name": "Fresh passion fruit juice", "category": "Drinks", "blurb": "Pressed from fresh passion fruit.", "price": "", "vegetarian": false, "active": true}, {"slug": "ugandan-coffee", "name": "Ugandan coffee", "category": "Drinks", "blurb": "Freshly brewed local coffee.", "price": "", "vegetarian": false, "active": true}, {"slug": "masala-tea", "name": "Masala tea", "category": "Drinks", "blurb": "Spiced milk tea.", "price": "", "vegetarian": false, "active": true}, {"slug": "mineral-water", "name": "Mineral water", "category": "Drinks", "blurb": "Still bottled water.", "price": "", "vegetarian": false, "active": true}, {"slug": "soft-drinks", "name": "Soft drinks", "category": "Drinks", "blurb": "Assorted sodas.", "price": "", "vegetarian": false, "active": true}];
+
 function build() {
   const site = content.get('site');
   const act = content.get('activities');
@@ -117,6 +129,18 @@ function build() {
     return { ...d, length: src ? src.length : '', use: src ? src.use : '' };
   });
 
+  // meal plans guests can pick when booking (stored with the stay content; falls back to the defaults
+  // below when the live stay content has none yet, so older saved content still shows the choices)
+  const mealsAll = stay.meals && stay.meals.length ? stay.meals : DEFAULT_MEALS;
+  const mealPlans = mealsAll.filter((m) => m.active !== false);
+  const mealBySlug = Object.fromEntries(mealPlans.map((m) => [m.slug, m]));
+  // food menu (dishes), grouped by category; falls back to the sample menu until the admin saves one
+  const menuAll = Array.isArray(stay.menu) ? stay.menu : DEFAULT_MENU;
+  const menuItems = menuAll.filter((m) => m.active !== false);
+  const menuBySlug = Object.fromEntries(menuItems.map((m) => [m.slug, m]));
+  const menuGroups = MENU_CATEGORIES.map((c) => ({ name: c, items: menuItems.filter((m) => m.category === c) })).filter((g) => g.items.length);
+  // festive season offers (Seasonal Breaks page); falls back to the defaults until the admin saves some
+  const festive = breaksRaw.festive || FESTIVE_DEFAULT;
   const stayOptions = stay.options;
   const stayBySlug = Object.fromEntries(stayOptions.map((s) => [s.slug, s]));
 
@@ -134,7 +158,7 @@ function build() {
 
   return {
     site, TYPES, typeBySlug, activities, actBySlug, typeActivities, typeGroups, filterActivities,
-    AGE_LABELS, DURATION_LABELS, breaks, allBreaks, breakBySlug, DURATIONS, destinations, stayOptions, stayBySlug,
+    AGE_LABELS, DURATION_LABELS, breaks, allBreaks, breakBySlug, DURATIONS, destinations, stayOptions, stayBySlug, mealPlans, mealBySlug, mealsAll, menuAll, menuItems, menuBySlug, menuGroups, MENU_CATEGORIES, festive,
     corporate, corpTeam, corpNature, pages: pagesOut, plan,
     newActivities: activities.filter((a) => a.isNew),
     upcomingActivities: activities.filter((a) => a.isUpcoming),

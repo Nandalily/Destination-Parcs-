@@ -15,7 +15,7 @@ const EVENT_TYPES = [
 ];
 
 router.get('/', (req, res) => {
-  res.render('pages/corporate', { ...base, pageTitle: 'Corporate & Events', corp: d.corporate });
+  res.render('pages/corporate', { ...base, pageTitle: 'Events', corp: d.corporate });
 });
 router.get('/meetings-and-retreats', (req, res) => {
   res.render('pages/corp-meetings', { ...base, pageTitle: 'Meetings & Retreats', items: d.corporate.meetings });

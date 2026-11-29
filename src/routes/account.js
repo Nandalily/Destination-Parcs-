@@ -108,35 +108,4 @@ router.post('/bookings/:ref/request', requireUser, limiter(15), (req, res, next)
   return res.redirect(`/account/bookings/${b.ref}`);
 });
 
-// ---- Saved details
-router.get('/details', requireUser, (req, res) => {
-  res.render('pages/details', { ...base, pageTitle: 'Saved details' });
-});
-
-router.post('/details', requireUser, limiter(20), async (req, res) => {
-  const u = res.locals.user;
-  const name = clean(req.body.name, 100);
-  const email = clean(req.body.email, 150).toLowerCase();
-  const phone = normPhone(req.body.phone);
-  const adults = Math.max(1, Math.min(60, parseInt(req.body.adults, 10) || 1));
-  const children = Math.max(0, Math.min(60, parseInt(req.body.children, 10) || 0));
-  const notes = clean(req.body.notes, 500);
-  const fail = (m) => { flash(req, 'error', m); return res.redirect('/account/details'); };
-  if (!name) return fail('Please enter your name.');
-  if (!email && !phone) return fail('Keep at least an email or a phone number.');
-  if (email && !isEmail(email)) return fail('That email address does not look right.');
-  if (phone && !isPhone(phone)) return fail('That phone number does not look right.');
-  if ((email && store.users.find((x) => x.id !== u.id && x.email === email)) || (phone && store.users.find((x) => x.id !== u.id && x.phone === phone))) {
-    return fail('Another account already uses those details.');
-  }
-  const patch = { name, email, phone, saved: { adults, children, notes } };
-  if (req.body.password) {
-    if (String(req.body.password).length < 8) return fail('A new password must be at least 8 characters.');
-    patch.passwordHash = await bcrypt.hash(String(req.body.password), 10);
-  }
-  store.users.update(u.id, patch);
-  flash(req, 'success', 'Your details have been saved.');
-  return res.redirect('/account/details');
-});
-
 module.exports = router;

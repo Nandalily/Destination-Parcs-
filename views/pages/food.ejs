@@ -3,6 +3,23 @@
   <header class="section__head"><p class="eyebrow">Eat well</p><h2>Food experiences you can add to your break</h2></header>
   <div class="grid grid--3"><% food.forEach(function (a) { %><%- include('../partials/activity-card', { a: a }) %><% }) %></div>
 
+  <% if (menuGroups && menuGroups.length) { %>
+  <div class="block fmenu">
+    <header class="section__head"><p class="eyebrow">On the menu</p><h2>What you can eat at The Farm</h2><p class="lead">Pick your dishes when you book. Our team confirms the final menu with you.</p></header>
+    <div class="fmenu__grid">
+      <% menuGroups.forEach(function (g) { %>
+        <section class="fmenu__group"><h3><%= g.name %></h3>
+          <ul class="fmenu__list">
+            <% g.items.forEach(function (m) { %><li><span class="fmenu__row"><strong><%= m.name %></strong><% if (m.vegetarian) { %><em class="fmenu__veg">Vegetarian</em><% } %><% if (m.price) { %><span class="fmenu__price"><%= m.price %></span><% } %></span><small><%= m.blurb %></small></li><% }) %>
+          </ul></section>
+      <% }) %>
+    </div>
+    <% if (mealPlans && mealPlans.length) { %><h3 class="fmenu__plans-h">Meal plans for your stay</h3>
+    <ul class="fmenu__plans"><% mealPlans.forEach(function (p) { %><li><strong><%= p.name %></strong><span><%= p.blurb %><%= p.price ? ' · ' + p.price : '' %></span></li><% }) %></ul><% } %>
+    <p class="center"><a class="btn btn--gold" href="/book">Book and choose your meals</a></p>
+  </div>
+  <% } %>
+
   <div class="block">
     <div class="callout callout--stack"><%- icon('utensils') %><h3>Farm-to-Fork Day</h3><p>Harvest, cook and eat together. A signature package built around the farm.</p><a class="btn btn--gold" href="/breaks/farm-to-fork-day">See the package</a></div>
   </div>

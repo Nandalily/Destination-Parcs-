@@ -50,6 +50,29 @@
         <label class="units" data-units-wrap hidden>How many <span data-units-name>rooms</span>?<input type="number" name="units" min="1" max="50" value="<%= form.units %>" data-units></label>
         <p class="avail" data-avail aria-live="polite"></p>
 
+        <h3 class="block-sm">Meals</h3>
+        <p class="form__hint">Choose a meal plan for your party. Plans that do not suit your kind of visit are greyed out.</p>
+        <div class="choice-grid" data-meal-grid>
+          <% mealPlans.forEach(function (m) { %>
+            <label class="choice" data-meal-choice="<%= m.slug %>" data-when="<%= m.when || 'any' %>"><input type="radio" name="meal" value="<%= m.slug %>" <%= form.meal === m.slug ? 'checked' : '' %>><span class="choice__body"><%- icon('utensils') %><strong><%= m.name %></strong><small><%= m.blurb %><%= m.price ? ' · ' + m.price : '' %></small></span></label>
+          <% }) %>
+        </div>
+        <label>Dietary needs and allergies <span class="muted">(optional)</span><input type="text" name="dietary" maxlength="300" value="<%= form.dietary || '' %>" placeholder="Vegetarian, halal, nut allergy..."></label>
+
+        <% if (menuGroups.length) { %>
+        <h3 class="block-sm">What is on the menu <span class="muted" data-dish-count></span></h3>
+        <p class="form__hint">Tick any dishes you would like us to prepare for your party. This is optional and helps our kitchen plan. The final menu is confirmed with you.</p>
+        <% menuGroups.forEach(function (g) { %>
+          <div class="agroup"><h4 class="agroup__h tone-bronze"><%- icon('utensils') %><%= g.name %></h4>
+            <div class="agroup__list">
+              <% g.items.forEach(function (m) { %>
+                <label class="acheck"><input type="checkbox" name="dishes" value="<%= m.slug %>" <%= (form.dishes || []).includes(m.slug) ? 'checked' : '' %>><span><strong><%= m.name %></strong><small><%= m.blurb %><%= m.vegetarian ? ' · Vegetarian' : '' %><%= m.price ? ' · ' + m.price : '' %></small></span></label>
+              <% }) %>
+            </div>
+          </div>
+        <% }) %>
+        <% } %>
+
         <h3 class="block-sm">Activities <span class="muted" data-act-count></span></h3>
         <label class="search search--inline"><%- icon('search') %><input type="search" placeholder="Search activities" data-act-search aria-label="Search activities"></label>
         <% const seen = new Set(); %>

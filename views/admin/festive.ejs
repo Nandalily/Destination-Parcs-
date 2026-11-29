@@ -1,0 +1,33 @@
+<p class="muted">These offers appear on the Seasonal Breaks page (<a href="/breaks/seasonal#offers" target="_blank" rel="noopener">view the page</a>). The three flyers in the Home page strip are chosen in Home page, Announcements strip.</p>
+<form class="ad-edit" method="post" action="/admin/festive" data-dirty-guard>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="ad-edit__main">
+    <section class="ad-card">
+      <h2>Offers heading</h2>
+      <label class="chk"><input type="checkbox" name="show" <%= fe.show !== false ? 'checked' : '' %>>Show the Festive Season Offers on the Seasonal Breaks page</label>
+      <div class="grid2">
+        <label class="f"><span>Heading</span><input name="title" value="<%= fe.title || '' %>" maxlength="80"></label>
+        <label class="f"><span>Season dates</span><input name="dates" value="<%= fe.dates || '' %>" maxlength="90"></label>
+      </div>
+      <label class="f"><span>Short intro</span><textarea name="intro" rows="2" maxlength="300"><%= fe.intro || '' %></textarea></label>
+      <%- include('../partials/admin-media-field', { name: 'image', mode: 'image', label: 'Main flyer picture', value: fe.image || '' }) %>
+    </section>
+    <section class="ad-card">
+      <h2>Contact on the offers</h2>
+      <div class="grid3">
+        <label class="f"><span>Contact person</span><input name="cName" value="<%= (fe.contact || {}).name || '' %>" maxlength="80"></label>
+        <label class="f"><span>Phone / WhatsApp</span><input name="cPhone" value="<%= (fe.contact || {}).phone || '' %>" maxlength="30" placeholder="+256 784 083583"></label>
+        <label class="f"><span>Address</span><input name="cAddress" value="<%= (fe.contact || {}).address || '' %>" maxlength="140"></label>
+      </div>
+    </section>
+    <section class="ad-card">
+      <h2>Offers</h2>
+      <%- include('repeater', { prefix: 'offers', rows: fe.offers || [], row: 'rows/offer', blank: { name: '', price: '', dates: '', details: [], image: '', show: true }, addLabel: 'Add an offer' }) %>
+    </section>
+  </div>
+  <aside class="ad-edit__side"><div class="ad-card ad-sticky">
+    <h2>Publish</h2>
+    <button class="btn btn--leaf btn--block" type="submit"><%- icon('check') %>Save festive offers</button>
+    <a class="btn btn--ghost btn--block" href="/admin/breaks">Breaks &amp; packages</a>
+  </div></aside>
+</form>

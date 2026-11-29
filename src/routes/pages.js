@@ -43,6 +43,7 @@ router.get('/gallery', (req, res) => {
 router.get('/destinations', (req, res) => {
   res.render('pages/destinations', {
     pageTitle: 'Destinations', activeNav: 'destinations',
+    options: d.stayOptions.filter((s) => s.units > 0),
     metaDescription: 'Explore Destination Parcs locations, starting with The Farm in Katuulo.',
   });
 });
@@ -71,7 +72,7 @@ router.post('/enquiry', limiter(10), (req, res) => {
   if (email && !isEmail(email) && isPhone(normPhone(email))) { phone = phone || normPhone(email); email = ''; } // footer field accepts either
   const message = clean(req.body.message, 2000);
   const topic = clean(req.body.topic, 80) || 'General enquiry';
-  const back = /^\/(?!\/)/.test(req.body.back || '') ? req.body.back : '/plan-your-visit/contact';
+  const back = /^\/(?!\/)/.test(req.body.back || '') ? req.body.back : '/plan-your-visit#contact';
   if (req.body.website) return res.redirect(back); // honeypot
   if (!name || !message || (!email && !phone) || (email && !isEmail(email)) || (phone && !isPhone(phone))) {
     flash(req, 'error', 'Please give your name, a message, and a valid email or phone number.');

@@ -10,6 +10,8 @@
       <div class="arow__head"><strong><%= b.ref %></strong><span class="status status--<%= b.status %>"><%= STATUS_LABEL[b.status] %></span><span class="muted"><%= fmtDateTime(b.createdAt) %></span></div>
       <p><strong><%= b.contact.name %></strong> · <%= b.contact.email %> <%= b.contact.phone %></p>
       <p><%= b.break ? b.break.name : 'Custom' %> · <%= b.duration.name %> · <%= fmtDate(b.checkIn) %><%= b.nights ? ' to ' + fmtDate(b.checkOut) : '' %> · <%= b.adults %> adults, <%= b.children %> children · <%= b.stay.name %><%= b.stay.units > 1 ? ' x ' + b.stay.units : '' %></p>
+      <p class="muted">Meals: <%= b.meal ? b.meal.name : 'Self-catering' %><%= b.dietary ? ' · Dietary: ' + b.dietary : '' %></p>
+      <% if ((b.dishes || []).length) { %><p class="muted">Dishes picked: <%= b.dishes.map(function (x) { return x.name; }).join(', ') %></p><% } %>
       <p class="muted">Activities: <%= b.activities.map(function (a) { return a.name; }).join(', ') || 'none' %></p>
       <% if (b.notes) { %><p class="muted">Notes: <%= b.notes %></p><% } %>
       <% (b.requests || []).forEach(function (r) { %><p class="muted">↳ <%= r.type %> request (<%= fmtDateTime(r.at) %>): <%= r.message %></p><% }) %>

@@ -12,4 +12,4 @@
   <header class="section__head block"><p class="eyebrow">Break durations</p><h2>How long would you like to stay?</h2></header>
   <div class="durations"><% durations.forEach(function (x) { %><a class="duration" href="/breaks/durations#<%= x.slug %>"><strong><%= x.name %></strong><span><%= x.length %></span></a><% }) %></div>
 </div></section>
-<%- include('../partials/cta-band', { title: 'Not sure which break to pick?', text: 'Tell us who is coming and what you enjoy. We will point you to the right one.', primary: ['Book Now', '/book'], secondary: ['Talk to us', '/plan-your-visit/contact'] }) %>
+<%- include('../partials/cta-band', { title: 'Not sure which break to pick?', text: 'Tell us who is coming and what you enjoy. We will point you to the right one.', primary: ['Book Now', '/book'], secondary: ['Talk to us', '/plan-your-visit#contact'] }) %>

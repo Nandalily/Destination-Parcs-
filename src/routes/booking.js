@@ -26,7 +26,7 @@ router.get('/', requireUser, (req, res) => {
     checkIn: av.validDate(q.checkIn) ? q.checkIn : '',
     adults: guests > 0 ? Math.min(guests, 60) : saved.adults,
     children: saved.children,
-    stay: 'no-stay', units: 1,
+    stay: 'no-stay', units: 1, meal: 'self-catering', dietary: '', dishes: [],
     activities: [...preActs],
     notes: saved.notes || '',
   };
@@ -34,7 +34,7 @@ router.get('/', requireUser, (req, res) => {
   const types = d.TYPES.map((t) => ({ ...t, items: d.typeActivities(t.slug) }));
   res.render('pages/book', {
     ...base, pageTitle: 'Book your break', bodyClass: 'is-booking', form,
-    locations: bookableLocations, durations: d.DURATIONS, stayOptions: d.stayOptions, types,
+    locations: bookableLocations, durations: d.DURATIONS, stayOptions: d.stayOptions, mealPlans: d.mealPlans, menuGroups: d.menuGroups, types,
     breakGroups: [
       { label: 'Seasonal Breaks', items: d.breaks.seasonal },
       { label: 'Family & Child-Friendly Breaks', items: d.breaks.other },
@@ -66,6 +66,8 @@ router.post('/', requireUser, limiter(20), (req, res) => {
   const form = {
     location: b.location, breakSlug: brk ? brk.slug : '', duration: b.duration, nights, checkIn, adults, children,
     stay: b.stay, units, activities: uniqueActs, notes: clean(b.notes, 1000),
+    meal: String(b.meal || ''), dietary: clean(b.dietary, 300),
+    dishes: Array.from(new Set([].concat(b.dishes || []).map(String).filter((x) => d.menuBySlug[x]))).slice(0, 40),
   };
   const fail = (m) => { req.session.form = form; flash(req, 'error', m); return res.redirect('/book'); };
 
@@ -85,6 +87,11 @@ router.post('/', requireUser, limiter(20), (req, res) => {
     if (!av.fits(stayOpt.slug, checkIn, nights, units)) return fail(`${stayOpt.name} is not available for all of those nights. Try different dates or another accommodation type.`);
   }
 
+  // meal plan: must exist and suit the kind of visit (day or overnight)
+  const plan = d.mealBySlug[String(b.meal || '')] || d.mealBySlug['self-catering'] || d.mealPlans[0] || null;
+  if (plan && plan.when === 'day' && nights > 0) return fail(`"${plan.name}" is for day visits. Please choose a meal plan that suits an overnight stay.`);
+  if (plan && plan.when === 'overnight' && nights === 0) return fail(`"${plan.name}" is for overnight stays. Please choose a meal plan that suits a day visit.`);
+
   let ref = bookingRef();
   while (store.bookings.find((x) => x.ref === ref)) ref = bookingRef();
   const rec = store.bookings.insert({
@@ -96,6 +103,9 @@ router.post('/', requireUser, limiter(20), (req, res) => {
     adults, children,
     stay: nights > 0 ? { slug: stayOpt.slug, name: stayOpt.name, units } : { slug: 'no-stay', name: 'Day visit', units: 0 },
     activities: uniqueActs.map((s) => ({ slug: s, name: d.actBySlug[s].name })),
+    meal: plan ? { slug: plan.slug, name: plan.name } : { slug: 'self-catering', name: 'Self-catering' },
+    dietary: form.dietary,
+    dishes: form.dishes.map((x) => ({ slug: x, name: d.menuBySlug[x].name, category: d.menuBySlug[x].category })),
     notes: form.notes,
     contact: { name: u.name, email: u.email || '', phone: u.phone || '' },
     requests: [],

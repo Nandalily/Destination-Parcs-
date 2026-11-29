@@ -208,6 +208,81 @@ router.post('/stay/:slug/delete', (req, res, next) => {
   return saved(req, res, 'stay', set, `Deleted accommodation "${s.name}"`, '/admin/stay', `"${s.name}" deleted. Existing bookings keep their record.`);
 });
 
+// =============================================================== MEAL PLANS
+// Stored inside the "stay" content set as `meals`, so history and revert already cover it.
+const MEAL_WHEN = [['any', 'Day visits and overnight stays'], ['day', 'Day visits only'], ['overnight', 'Overnight stays only']];
+router.get('/meals', (req, res) => res.render('admin/meals', { pageTitle: 'Meal plans', items: data.mealsAll, whens: MEAL_WHEN, errors: [] }));
+router.post('/meals', (req, res) => {
+  const set = content.get('stay');
+  const b = req.body;
+  const many = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
+  const slugs = many(b.slug), names = many(b.name), blurbs = many(b.blurb), prices = many(b.price), whens = many(b.when), states = many(b.state);
+  const taken = [];
+  const out = [];
+  names.forEach((nm, i) => {
+    const name = f.str(nm, 80);
+    if (states[i] === 'delete' || !name) return;
+    const keep = f.str(slugs[i], 60);
+    const slug = keep && !taken.includes(keep) ? keep : uniqueSlug(slugify(name), taken);
+    taken.push(slug);
+    out.push({
+      slug, name, blurb: f.str(blurbs[i], 200), price: f.str(prices[i], 80),
+      when: MEAL_WHEN.some((w) => w[0] === whens[i]) ? whens[i] : 'any', active: states[i] !== 'hidden',
+    });
+  });
+  if (!out.some((m) => m.active)) {
+    return res.status(422).render('admin/meals', { pageTitle: 'Meal plans', items: out.length ? out : data.mealsAll, whens: MEAL_WHEN, errors: ['Keep at least one meal plan shown, so guests always have a choice.'] });
+  }
+  set.meals = out;
+  return saved(req, res, 'stay', set, 'Edited meal plans', '/admin/meals', 'Meal plans saved.');
+});
+
+// =============================================================== FESTIVE OFFERS (Seasonal Breaks page)
+router.get('/festive', (req, res) => res.render('admin/festive', { pageTitle: 'Festive offers', fe: data.festive }));
+router.post('/festive', (req, res) => {
+  const b = req.body;
+  const set = content.get('breaks');
+  const taken = [];
+  const offers = f.arr(b.offers).slice(0, 12).map((o) => {
+    const name = f.str(o && o.name, 60);
+    if (!name) return null;
+    const keep = f.str(o.key, 60);
+    const key = keep && !taken.includes(keep) ? keep : uniqueSlug(slugify(name), taken);
+    taken.push(key);
+    return { key, name, price: f.str(o.price, 80), dates: f.str(o.dates, 90), image: f.image(o.image), show: f.bool(o.show), details: f.lines(o.details, 200).slice(0, 12) };
+  }).filter(Boolean);
+  set.festive = {
+    show: f.bool(b.show), title: f.str(b.title, 80) || 'Festive Season Offers', dates: f.str(b.dates, 90), intro: f.text(b.intro, 300), image: f.image(b.image),
+    contact: { name: f.str(b.cName, 80), phone: f.str(b.cPhone, 30), address: f.str(b.cAddress, 140) },
+    offers,
+  };
+  return saved(req, res, 'breaks', set, 'Edited festive offers', '/admin/festive', 'Festive offers saved. They are live on the Seasonal Breaks page.');
+});
+
+// =============================================================== FOOD MENU (dishes)
+const MENU_BLANKS = 4;
+router.get('/menu', (req, res) => res.render('admin/menu', { pageTitle: 'Food menu', items: data.menuAll, cats: data.MENU_CATEGORIES, blanks: MENU_BLANKS, errors: [] }));
+router.post('/menu', (req, res) => {
+  const set = content.get('stay');
+  const b = req.body;
+  const many = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
+  const slugs = many(b.slug), names = many(b.name), cats = many(b.category), blurbs = many(b.blurb), prices = many(b.price), vegs = many(b.veg), states = many(b.state);
+  const taken = []; const out = [];
+  names.forEach((nm, i) => {
+    const name = f.str(nm, 90);
+    if (states[i] === 'delete' || !name) return;
+    const keep = f.str(slugs[i], 80);
+    const slug = keep && !taken.includes(keep) ? keep : uniqueSlug(slugify(name), taken);
+    taken.push(slug);
+    out.push({
+      slug, name, category: data.MENU_CATEGORIES.includes(cats[i]) ? cats[i] : 'Lunch', blurb: f.str(blurbs[i], 200),
+      price: f.str(prices[i], 60), vegetarian: vegs[i] === 'yes', active: states[i] !== 'hidden',
+    });
+  });
+  set.menu = out;
+  return saved(req, res, 'stay', set, 'Edited food menu', '/admin/menu', 'Food menu saved.');
+});
+
 // =============================================================== DESTINATIONS
 router.get('/destinations', (req, res) => res.render('admin/destinations', { pageTitle: 'Destinations', items: content.get('destinations').destinations }));
 const blankDest = () => ({ slug: '', name: '', bookable: false, area: '', address: '', short: '', overview: [], highlights: [], cover: '', photos: [], videos: [] });
@@ -275,7 +350,7 @@ router.post('/home', (req, res) => {
     seasonalBanner: { show: f.bool(b.seasonalShow), badge: f.str(b.seasonalBadge, 40), title: f.str(b.seasonalTitle, 100), text: f.text(b.seasonalText, 300), href: f.href(b.seasonalHref) || '/breaks/seasonal' },
     highlights: f.arr(b.highlights).map((h) => ({ title: f.str(h && h.title, 60), text: f.text(h && h.text, 220) })).filter((h) => h.title),
     gallery: f.mixed(b.gallery),
-    announcements: { show: f.bool(b.noticeShow), items: String(b.noticeItems || '').split(/\r?\n/).map((x) => f.str(x, 140)).filter(Boolean).slice(0, 10) },
+    announcements: { show: f.bool(b.noticeShow), items: String(b.noticeItems || '').split(/\r?\n/).map((x) => f.str(x, 140)).filter(Boolean).slice(0, 10), images: f.images(b.noticeImages).slice(0, 6) },
   };
   return saved(req, res, 'pages', p, 'Edited the home page', '/admin/home', 'Home page saved. It is live now.');
 });
@@ -365,7 +440,7 @@ router.post('/banners', (req, res) => {
 
 // =============================================================== PAGE CARDS (link cards and lists with pictures)
 const hubsLib = require('../../lib/hubs');
-const HUB_LABELS = { plan: 'Plan Your Visit page', corporate: 'Corporate & Events page' };
+const HUB_LABELS = { plan: 'Plan Your Visit page', corporate: 'Events page' };
 router.get('/cards', (req, res) => {
   const hubs = Object.keys(HUB_LABELS).map((k) => ({ label: HUB_LABELS[k], cards: hubsLib.get(k) }));
   res.render('admin/cards', { pageTitle: 'Page cards', hubs, corp: content.get('corporate') });

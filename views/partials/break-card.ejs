@@ -1,6 +1,6 @@
 <%# param: b (break) %>
 <% const cover = media.cover(b, 'breaks'); const tone = b.kind === 'seasonal' ? 'bronze' : (b.kind === 'signature' ? 'gold' : 'fresh');
-   const ic = { 'christmas-break': 'gift', 'new-year-breaks': 'star', 'easter-breaks': 'egg', 'valentine-breaks': 'heart', 'wedding-breaks': 'heart', 'school-visits-and-holiday-breaks': 'book',
+   const ic = { 'christmas-break': 'gift', 'new-year-break': 'star', 'easter-break': 'egg', 'valentine-break': 'heart', 'wedding-break': 'heart', 'school-visit-and-holiday-break': 'book',
      'lakeside-family-day': 'waves', 'campfire-and-stories-night': 'flame', 'farm-to-fork-day': 'leaf', 'adventure-bonanza': 'zap', 'calm-weekend-reset': 'sun', 'little-explorers-break': 'bug' }[b.slug] || 'leaf'; %>
 <article class="bcard tone-<%= tone %>">
   <a class="bcard__media" href="/breaks/<%= b.slug %>" tabindex="-1" aria-hidden="true"><%- include('photo', { src: cover, alt: b.name, tone: tone, iconName: ic }) %><% if (b.kind === 'seasonal') { %><span class="badge badge--season">Seasonal</span><% } %></a>

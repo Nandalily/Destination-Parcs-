@@ -1,14 +1,18 @@
 'use strict';
 const d = require('./data');
 
-// Five menu items, a More menu and the Book Now button. Each dropdown has 8 links or fewer.
+// Five menu items and the Book Now button. Each dropdown has 8 links or fewer.
 // Built per request so admin edits (new breaks, etc.) show up straight away.
 const build = () => [
   {
     key: 'destinations', label: 'Destinations', href: '/destinations',
     links: [
       { label: 'All Destinations', href: '/destinations' },
-      ...d.destinations.slice(0, 5).map((x) => ({ label: x.name, href: `/destinations/${x.slug}` })),
+      ...d.destinations.slice(0, 2).map((x) => ({ label: x.name, href: `/destinations/${x.slug}` })),
+      { label: 'Accommodation Overview', href: '/destinations#stay' },
+      { label: 'Room Types & Rates', href: '/stay/rooms' },
+      { label: 'Availability Calendar', href: '/stay/availability' },
+      { label: 'Camping or Glamping', href: '/stay/camping-and-glamping' },
       { label: 'Rendezvous Spaces', href: '/destinations/rendezvous-spaces' },
     ],
   },
@@ -23,15 +27,6 @@ const build = () => [
     ],
   },
   {
-    key: 'stay', label: 'Stay', href: '/stay',
-    links: [
-      { label: 'Accommodation Overview', href: '/stay' },
-      { label: 'Room Types & Rates', href: '/stay/rooms' },
-      { label: 'Availability Calendar', href: '/stay/availability' },
-      { label: 'Camping or Glamping', href: '/stay/camping-and-glamping' },
-    ],
-  },
-  {
     key: 'breaks', label: 'Breaks & Packages', href: '/breaks',
     links: [
       { label: 'Seasonal Breaks', href: '/breaks/seasonal', flyout: d.breaks.seasonal.map((b) => ({ label: b.name, href: `/breaks/${b.slug}` })) },
@@ -41,12 +36,9 @@ const build = () => [
     ],
   },
   {
-    // One "More" menu holds Corporate & Events, Plan Your Visit and the guest's profile (added in the header).
-    key: 'more', label: 'More', href: '', active: ['corporate', 'plan', 'account'],
-    groups: [
-      {
-        title: 'Corporate & Events', href: '/corporate',
-        links: [
+    // Events keeps key "corporate" so its pages stay highlighted.
+    key: 'corporate', label: 'Events', href: '/corporate',
+    links: [
       { label: 'Meetings & Retreats', href: '/corporate/meetings-and-retreats' },
       { label: 'Team Building & Challenges', href: '/corporate/team-building' },
       { label: 'Nature & CSR Outings', href: '/corporate/nature-and-csr' },
@@ -54,19 +46,11 @@ const build = () => [
       { label: 'Conferences & Venues', href: '/corporate/conferences-and-venues' },
       { label: 'Corporate Planning Checklist', href: '/corporate/checklist' },
       { label: 'Request a Quote', href: '/corporate/quote' },
-        ],
-      },
-      {
-        title: 'Plan Your Visit', href: '/plan-your-visit',
-        links: [
-      { label: 'First Time at Destination Parcs', href: '/plan-your-visit/first-time' },
-      { label: 'The D.P Experience', href: '/plan-your-visit/experience' },
-      { label: 'Photo & Video Gallery', href: '/gallery' },
-      { label: 'Accessibility', href: '/plan-your-visit/accessibility' },
-      { label: 'Contact & Directions', href: '/plan-your-visit/contact' },
-        ],
-      },
     ],
+  },
+  {
+    // One page: planning info, contact and directions, and the guest's profile. No dropdown.
+    key: 'plan', label: 'Plan Your Visit', href: '/plan-your-visit', alsoActive: ['account'], links: [],
   },
 ];
 

@@ -23,7 +23,7 @@ router.get('/', (req, res) => {
 router.get('/food-and-drinks', (req, res) => {
   const food = ['chef-academy', 'fire-building-and-campfire', 'farm-visits', 'pool', 'jim-jam-pyjama-party', 'easter-egg-hunt']
     .map((s) => d.actBySlug[s]).filter(Boolean);
-  res.render('pages/food', { ...base, pageTitle: 'Food & Drinks', food });
+  res.render('pages/food', { ...base, pageTitle: 'Food & Drinks', food, menuGroups: d.menuGroups, mealPlans: d.mealPlans });
 });
 
 router.get('/new', (req, res) => {

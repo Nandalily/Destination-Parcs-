@@ -4,10 +4,6 @@
 const GROUPS = [
   ['Plan Your Visit', [
     ['/plan-your-visit', 'Plan Your Visit', 'Before you come', 'plan'],
-    ['/plan-your-visit/first-time', 'First Time at Destination Parcs', 'Plan Your Visit'],
-    ['/plan-your-visit/experience', 'The D.P Experience', 'Plan Your Visit', 'experience'],
-    ['/plan-your-visit/accessibility', 'Accessibility', 'Plan Your Visit'],
-    ['/plan-your-visit/contact', 'Contact & Directions', 'Plan Your Visit'],
     ['/gallery', 'Photo and video gallery', 'Plan Your Visit'],
   ]],
   ['Destinations', [
@@ -33,15 +29,15 @@ const GROUPS = [
     ['/breaks/signature', 'Signature Experiences', 'Signature'],
     ['/breaks/durations', 'Break Durations', 'Breaks & Packages'],
   ]],
-  ['Corporate & Events', [
-    ['/corporate', 'Corporate & Events', 'Work, together', 'corporate'],
-    ['/corporate/meetings-and-retreats', 'Meetings & Retreats', 'Corporate & Events'],
-    ['/corporate/team-building', 'Team Building & Challenges', 'Corporate & Events'],
-    ['/corporate/nature-and-csr', 'Nature & CSR Outings', 'Corporate & Events'],
-    ['/corporate/weddings-and-celebrations', 'Weddings & Celebrations', 'Corporate & Events', 'weddings'],
-    ['/corporate/conferences-and-venues', 'Conferences & Venues', 'Corporate & Events', 'venues'],
-    ['/corporate/checklist', 'Corporate Planning Checklist', 'Corporate & Events'],
-    ['/corporate/quote', 'Request a Quote', 'Corporate & Events'],
+  ['Events', [
+    ['/corporate', 'Events', 'Work, together', 'corporate'],
+    ['/corporate/meetings-and-retreats', 'Meetings & Retreats', 'Events'],
+    ['/corporate/team-building', 'Team Building & Challenges', 'Events'],
+    ['/corporate/nature-and-csr', 'Nature & CSR Outings', 'Events'],
+    ['/corporate/weddings-and-celebrations', 'Weddings & Celebrations', 'Events', 'weddings'],
+    ['/corporate/conferences-and-venues', 'Conferences & Venues', 'Events', 'venues'],
+    ['/corporate/checklist', 'Corporate Planning Checklist', 'Events'],
+    ['/corporate/quote', 'Request a Quote', 'Events'],
   ]],
 ];
 const groups = GROUPS.map(([label, rows]) => ({ label, pages: rows.map(([key, title, eyebrow, banner]) => ({ key, title, eyebrow, banner: banner || '' })) }));

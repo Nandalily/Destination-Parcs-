@@ -41,7 +41,22 @@
       else if (n === 0 && ci) hint.textContent = 'Day visit: arrive and leave on the same day.';
       else hint.textContent = '';
     }
+    syncMeals(n);
     syncStay();
+  }
+
+  // grey out meal plans that do not suit a day visit or an overnight stay
+  function syncMeals(n) {
+    var firstOk = null, checked = radio('meal');
+    $$('[data-meal-choice]').forEach(function (c) {
+      var w = c.dataset.when || 'any';
+      var off = (w === 'day' && n > 0) || (w === 'overnight' && n === 0);
+      c.classList.toggle('is-disabled', !!off);
+      var inp = c.querySelector('input');
+      if (off && inp.checked) inp.checked = false;
+      if (!off && !firstOk) firstOk = inp;
+    });
+    if (!radio('meal') && firstOk) firstOk.checked = true;
   }
 
   function syncStay() {
@@ -72,10 +87,16 @@
     var el = $('[data-act-count]'); if (el) el.textContent = n ? '(' + n + ' selected)' : '';
   }
 
+  function updateDishes() {
+    var n = $$('input[name="dishes"]:checked').length;
+    var el = $('[data-dish-count]'); if (el) el.textContent = n ? '(' + n + ' selected)' : '';
+  }
+
   function review() {
     var el = $('[data-review]'); var d = radio('duration'), s = radio('stay'), l = radio('location');
     var brk = $('[data-break]'); var info = s ? stayInfo(s.value) : null;
     var acts = $$('input[name="activities"]:checked').map(function (c) { return c.closest('.acheck').querySelector('strong').textContent; });
+    var dishes = $$('input[name="dishes"]:checked').map(function (c) { return c.closest('.acheck').querySelector('strong').textContent; });
     var n = nightsFor();
     var fmt = function (x) { return x ? new Date(x + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'Not chosen'; };
     var rows = [
@@ -85,10 +106,12 @@
       ['Arrival', fmt(val('checkIn'))],
       ['Guests', (val('adults') || 0) + ' adults, ' + (val('children') || 0) + ' children'],
       ['Stay', info ? info.name + (info.units > 0 ? ' x ' + $('[data-units]').value : '') : 'Not chosen'],
+      ['Meals', (radio('meal') ? radio('meal').closest('.choice').querySelector('strong').textContent : 'Self-catering') + (val('dietary') ? ' (' + val('dietary') + ')' : '')],
+      ['Dishes', dishes.length ? dishes.join(', ') : 'No dishes picked'],
       ['Activities', acts.length ? acts.join(', ') : 'None selected yet']
     ];
     el.innerHTML = '<dl class="summary">' + rows.map(function (r) {
-      var wide = r[0] === 'Activities' ? ' class="summary__wide"' : '';
+      var wide = (r[0] === 'Activities' || r[0] === 'Dishes') ? ' class="summary__wide"' : '';
       var t = document.createElement('div'); t.textContent = r[1];
       return '<div' + wide + '><dt>' + r[0] + '</dt><dd>' + t.innerHTML + '</dd></div>';
     }).join('') + '</dl>';
@@ -144,7 +167,7 @@
     $$('input[name="activities"]').forEach(function (c) { c.checked = list.indexOf(c.value) > -1 || c.checked; });
     updateCount();
   });
-  form.addEventListener('change', function (e) { if (e.target.name === 'activities') updateCount(); });
+  form.addEventListener('change', function (e) { if (e.target.name === 'activities') updateCount(); if (e.target.name === 'dishes') updateDishes(); });
   var search = $('[data-act-search]');
   if (search) search.addEventListener('input', function () {
     var q = search.value.trim().toLowerCase();
@@ -153,6 +176,6 @@
   });
 
   // initial state: if a package or quick-search already set things, start at the first step with something to confirm
-  syncDuration(); updateCount();
+  syncDuration(); updateCount(); updateDishes();
   go(1);
 })();

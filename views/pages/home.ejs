@@ -50,16 +50,30 @@
   const an = data.pages.announcements;
   const noticeDefaults = ['Now booking breaks at The Farm, Katuulo', 'Christmas and New Year breaks are open for planning', 'Group, school and corporate visits: send us an enquiry'];
   const notices = an ? (an.show === false ? [] : (an.items || []).filter(Boolean)) : noticeDefaults;
+  const noticeFlyers = an && Array.isArray(an.images) ? an.images : ['/images/festive/flyer-1.jpg', '/images/festive/flyer-2.jpg', '/images/festive/flyer-3.jpg'];
+  const showStrip = !(an && an.show === false);
 %>
-<% if (notices.length) { %>
+<% if (notices.length || (showStrip && noticeFlyers.length)) { %>
 <section class="notices" aria-label="Announcements">
-  <div class="notices__track">
+  <% if (notices.length) { %><div class="notices__track">
     <% [0, 1].forEach(function (copy) { %>
       <ul class="notices__list" <%- copy ? 'aria-hidden="true"' : '' %>>
         <% notices.forEach(function (n) { %><li><span class="notices__dot" aria-hidden="true"></span><%= n %></li><% }) %>
       </ul>
     <% }) %>
+  </div><% } %>
+  <% if (showStrip && noticeFlyers.length) { %>
+  <div class="notices__flyers" aria-label="Festive season offers">
+    <div class="nflyers__track">
+      <% [0, 1].forEach(function (copy) { %>
+        <ul class="nflyers__list" <%- copy ? 'aria-hidden="true"' : '' %>>
+          <% [0, 1].forEach(function (rep) { noticeFlyers.forEach(function (src, i) { %><li><a class="nflyer" href="/breaks/seasonal#offers" <%- (copy || rep) ? 'tabindex="-1"' : '' %>><img src="<%= src %>" alt="<%= (copy || rep) ? '' : 'Festive season offer ' + (i + 1) + ' of ' + noticeFlyers.length %>" loading="lazy"></a></li><% }) }) %>
+        </ul>
+      <% }) %>
+    </div>
   </div>
+  <p class="notices__more"><a class="btn btn--gold" href="/breaks/seasonal#offers">See all festive offers</a></p>
+  <% } %>
 </section>
 <% } %>
 
@@ -142,14 +156,30 @@
   </div>
 </section>
 
-<%# ---------- SEASONAL BANNER ---------- %>
-<% if (data.pages.seasonalBanner.show !== false && data.pages.seasonalBanner.title) { %>
-<section class="seasonal">
-  <div class="container seasonal__inner">
-    <span class="badge badge--season"><%= data.pages.seasonalBanner.badge %></span>
-    <h2><%= data.pages.seasonalBanner.title %></h2>
-    <p><%= data.pages.seasonalBanner.text %></p>
-    <a class="btn btn--gold" href="<%= data.pages.seasonalBanner.href %>">See seasonal breaks</a>
+<%# ---------- FESTIVE SEASON OVERVIEW TILES ---------- %>
+<% const fest = data.pages.seasonalBanner; const festList = (data.breaks.seasonal || []).slice(0, 3);
+   const festIcon = { 'christmas-break': 'gift', 'new-year-breaks': 'star', 'easter-breaks': 'egg', 'valentine-breaks': 'heart', 'wedding-breaks': 'heart', 'school-visits-and-holiday-breaks': 'book' }; %>
+<% if (fest.show !== false && festList.length) { %>
+<section class="section festive">
+  <div class="container">
+    <header class="section__head center">
+      <% if (fest.badge) { %><p class="eyebrow"><%= fest.badge %></p><% } %>
+      <h2><%= fest.title || 'Festive season breaks' %></h2>
+      <% if (fest.text) { %><p class="lead"><%= fest.text %></p><% } %>
+    </header>
+    <div class="festive__grid">
+      <% festList.forEach(function (b) { %>
+      <a class="ftile" href="/breaks/<%= b.slug %>">
+        <span class="ftile__media"><%- include('../partials/photo', { src: media.cover(b, 'breaks'), alt: '', tone: 'bronze', iconName: festIcon[b.slug] || 'gift' }) %></span>
+        <span class="ftile__body">
+          <strong class="ftile__name"><%= b.name %></strong>
+          <% if (b.timing) { %><span class="ftile__meta"><%- icon('calendar') %><%= b.timing %></span><% } %>
+          <% if ((b.inclusions || []).length) { %><span class="ftile__inc"><%= b.inclusions.slice(0, 3).map(function (i) { return i.label; }).join(' · ') %></span><% } %>
+        </span>
+      </a>
+      <% }) %>
+    </div>
+    <p class="center festive__all"><a class="btn btn--gold" href="<%= fest.href || '/breaks/seasonal' %>">See seasonal breaks</a></p>
   </div>
 </section>
 <% } %>
@@ -176,7 +206,7 @@
       <p class="eyebrow eyebrow--gold">First time here?</p>
       <h2>Everything you need before you arrive</h2>
       
-      <a class="btn btn--gold" href="/plan-your-visit/first-time">Plan your first visit</a>
+      <a class="btn btn--gold" href="/plan-your-visit">Plan your first visit</a>
     </div>
     <ul class="firsttime__list">
       <% data.pages.firstTime.forEach(function (f) { %><li><span><%- icon('check') %></span><div><h3><%= f.title %></h3><p><%= f.text %></p></div></li><% }) %>

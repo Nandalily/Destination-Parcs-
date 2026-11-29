@@ -8,6 +8,9 @@
   <% if (b.nights) { %><div><dt>Departure</dt><dd><%= fmtDate(b.checkOut) %></dd></div><% } %>
   <div><dt>Guests</dt><dd><%= b.adults %> adult<%= b.adults === 1 ? '' : 's' %><%= b.children ? ', ' + b.children + ' child' + (b.children === 1 ? '' : 'ren') : '' %></dd></div>
   <div><dt>Stay</dt><dd><%= b.stay.name %><%= b.stay.units > 1 ? ' x ' + b.stay.units : '' %></dd></div>
+  <div><dt>Meals</dt><dd><%= b.meal ? b.meal.name : 'Self-catering' %></dd></div>
+  <% if (b.dietary) { %><div><dt>Dietary needs</dt><dd><%= b.dietary %></dd></div><% } %>
+  <% if ((b.dishes || []).length) { %><div class="summary__wide"><dt>Dishes picked</dt><dd><ul class="chips"><% b.dishes.forEach(function (x) { %><li><span class="chip"><%= x.name %></span></li><% }) %></ul></dd></div><% } %>
   <div class="summary__wide"><dt>Activities</dt><dd><% if (b.activities.length) { %><ul class="chips"><% b.activities.forEach(function (a) { %><li><a class="chip" href="/things-to-do/<%= a.slug %>"><%= a.name %></a></li><% }) %></ul><% } else { %>None selected yet<% } %></dd></div>
   <% if (b.notes) { %><div class="summary__wide"><dt>Notes</dt><dd><%= b.notes %></dd></div><% } %>
 </dl>
