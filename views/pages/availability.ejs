@@ -1,4 +1,4 @@
-<%- include('../partials/page-hero', { title: 'Availability Calendar', eyebrow: 'Destinations', crumbs: [['Destinations', '/destinations'], ['Accommodation', '/destinations#stay'], ['Availability']] }) %>
+<%- include('../partials/page-hero', { title: 'Availability Calendar', eyebrow: dest.name, crumbs: crumbs.concat([['Availability']]) }) %>
 <section class="section"><div class="container narrow-wide">
   <div class="cal" data-cal data-type="<%= slug %>">
     <div class="cal__controls">

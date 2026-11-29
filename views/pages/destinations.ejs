@@ -29,12 +29,12 @@
           <h3><%= s.name %></h3>
           <p><%= s.blurb %></p>
           <p class="scard__meta"><%- icon('users') %>Sleeps up to <%= s.sleeps %> <span class="dot"></span> <strong><%= s.rate ? s.rate : 'Rates on request' %></strong></p>
-          <a class="link-arrow" href="/stay/<%= s.kind === 'room' ? 'rooms' : 'camping-and-glamping' %>">Details <%- icon('arrow-right') %></a>
+          <a class="link-arrow" href="/destinations/<%= (data.destinations.find(function (x) { return x.bookable; }) || {}).slug %>/<%= s.kind === 'room' ? 'rooms' : 'camping-and-glamping' %>">Details <%- icon('arrow-right') %></a>
         </div>
       </article>
     <% }) %>
   </div>
-  <div class="callout"><%- icon('calendar') %><div><h3>Check what is free</h3></div><a class="btn btn--leaf" href="/stay/availability">Availability calendar</a></div>
+  <div class="callout"><%- icon('calendar') %><div><h3>Check what is free</h3></div><a class="btn btn--leaf" href="/destinations/<%= (data.destinations.find(function (x) { return x.bookable; }) || {}).slug %>/availability">Availability calendar</a></div>
   <% const ota = site.otaLinks; if (ota.bookingCom || ota.agoda || ota.airbnb) { %>
     <div class="ota"><p>Also find us on:</p>
       <% if (ota.bookingCom) { %><a class="chip" target="_blank" rel="noopener" href="<%= ota.bookingCom %>">Booking.com</a><% } %>

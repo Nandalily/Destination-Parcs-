@@ -8,10 +8,15 @@ const build = () => [
     key: 'destinations', label: 'Destinations', href: '/destinations',
     links: [
       { label: 'All Destinations', href: '/destinations' },
-      ...d.destinations.slice(0, 2).map((x) => ({ label: x.name, href: `/destinations/${x.slug}` })),
-      { label: 'Accommodation Overview', href: '/destinations#stay' },
-      { label: 'Room Types & Rates', href: '/stay/rooms' },
-      { label: 'Availability Calendar', href: '/stay/availability' },
+      // Each destination that has stays gets its own Accommodation, Rooms and Availability pages.
+      ...d.destinations.slice(0, 2).map((x) => ({
+        label: x.name, href: `/destinations/${x.slug}`,
+        flyout: x.bookable ? [
+          { label: 'Accommodation Overview', href: `/destinations/${x.slug}#stay` },
+          { label: 'Room Types & Rates', href: `/destinations/${x.slug}/rooms` },
+          { label: 'Availability Calendar', href: `/destinations/${x.slug}/availability` },
+        ] : undefined,
+      })),
       { label: 'Camping or Glamping', href: '/stay/camping-and-glamping' },
       { label: 'Rendezvous Spaces', href: '/destinations/rendezvous-spaces' },
     ],
@@ -49,8 +54,18 @@ const build = () => [
     ],
   },
   {
-    // One page: planning info, contact and directions, and the guest's profile. No dropdown.
-    key: 'plan', label: 'Plan Your Visit', href: '/plan-your-visit', alsoActive: ['account'], links: [],
+    // One page; the dropdown jumps to its sections.
+    key: 'plan', label: 'Plan Your Visit', href: '/plan-your-visit', alsoActive: ['account'],
+    links: [
+      { label: 'How to Get There', href: '/plan-your-visit#get-there' },
+      { label: 'What to Bring', href: '/plan-your-visit#bring' },
+      { label: 'What to Expect', href: '/plan-your-visit#expect' },
+      { label: 'Opening Hours', href: '/plan-your-visit#hours' },
+      { label: 'Safety Tips', href: '/plan-your-visit#safety' },
+      { label: 'FAQs', href: '/plan-your-visit#faqs' },
+      { label: 'Contact & Directions', href: '/plan-your-visit#contact' },
+      { label: 'My Profile', href: '/plan-your-visit#profile' },
+    ],
   },
 ];
 

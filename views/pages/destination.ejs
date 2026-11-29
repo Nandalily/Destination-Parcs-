@@ -20,12 +20,13 @@
     </div>
 
     <div id="stay" class="block">
-      <header class="section__head split"><div><p class="eyebrow">Stay here</p><h2>Rooms, glamping and camping</h2></div><a class="link-arrow" href="/destinations#stay">Accommodation <%- icon('arrow-right') %></a></header>
+      <header class="section__head split"><div><p class="eyebrow">Stay here</p><h2>Rooms, glamping and camping</h2></div><a class="link-arrow" href="/destinations/<%= dest.slug %>/rooms">Room types &amp; rates <%- icon('arrow-right') %></a></header>
       <div class="grid grid--4">
         <% data.stayOptions.filter(function (s) { return s.units > 0; }).forEach(function (s) { %>
-          <a class="mini" href="/stay/<%= s.kind === 'room' ? 'rooms' : 'camping-and-glamping' %>"><span class="mini__icon"><%- icon(s.kind === 'room' ? 'bed' : 'tent') %></span><strong><%= s.name %></strong><span>Sleeps <%= s.sleeps %></span></a>
+          <a class="mini" href="/destinations/<%= dest.slug %>/<%= s.kind === 'room' ? 'rooms' : 'camping-and-glamping' %>"><span class="mini__icon"><%- icon(s.kind === 'room' ? 'bed' : 'tent') %></span><strong><%= s.name %></strong><span>Sleeps <%= s.sleeps %></span></a>
         <% }) %>
       </div>
+      <p class="btn-row"><a class="btn btn--leaf" href="/destinations/<%= dest.slug %>/rooms">Room types &amp; rates</a><a class="btn btn--ghost" href="/destinations/<%= dest.slug %>/availability">Availability calendar</a></p>
     </div>
 
     <div id="getting-here" class="block two-col">

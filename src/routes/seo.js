@@ -10,11 +10,12 @@ router.get('/robots.txt', (req, res) => {
 
 router.get('/sitemap.xml', (req, res) => {
   const urls = ['/', '/destinations', '/destinations/rendezvous-spaces', '/things-to-do', '/things-to-do/food-and-drinks', '/things-to-do/new', '/things-to-do/upcoming',
-    '/stay/rooms', '/stay/availability', '/stay/camping-and-glamping', '/breaks', '/breaks/seasonal', '/breaks/family', '/breaks/signature', '/breaks/durations',
+    '/breaks', '/breaks/seasonal', '/breaks/family', '/breaks/signature', '/breaks/durations',
     '/corporate', '/corporate/meetings-and-retreats', '/corporate/team-building', '/corporate/nature-and-csr', '/corporate/weddings-and-celebrations',
     '/corporate/conferences-and-venues', '/corporate/checklist', '/corporate/quote',
     '/plan-your-visit', '/gallery',
     ...d.destinations.map((x) => `/destinations/${x.slug}`),
+    ...d.destinations.filter((x) => x.bookable).reduce((a, x) => a.concat([`/destinations/${x.slug}/rooms`, `/destinations/${x.slug}/availability`, `/destinations/${x.slug}/camping-and-glamping`]), []),
     ...d.TYPES.map((t) => `/things-to-do/type/${t.slug}`),
     ...d.activities.map((a) => `/things-to-do/${a.slug}`),
     ...d.allBreaks.map((b) => `/breaks/${b.slug}`)];

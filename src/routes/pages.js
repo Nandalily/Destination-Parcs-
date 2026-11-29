@@ -64,6 +64,23 @@ router.get('/destinations/:slug', (req, res, next) => {
   });
 });
 
+// Stays belong to a destination: /destinations/the-farm/rooms, /availability, /camping-and-glamping
+const stayDest = (req, res, next) => {
+  const dest = d.destinations.find((x) => x.slug === req.params.slug);
+  if (!dest || !dest.bookable) return next('route');
+  res.locals.dest = dest;
+  next();
+};
+const bookable = () => d.stayOptions.filter((s) => s.units > 0);
+const stayBase = (dest) => ({ activeNav: 'destinations', dest, crumbs: [['Destinations', '/destinations'], [dest.name, `/destinations/${dest.slug}`], ['Accommodation', `/destinations/${dest.slug}#stay`]] });
+router.get('/destinations/:slug/rooms', stayDest, (req, res) => res.render('pages/rooms', { ...stayBase(res.locals.dest), pageTitle: `Room Types & Rates, ${res.locals.dest.name}`, options: bookable().filter((s) => s.kind === 'room') }));
+router.get('/destinations/:slug/camping-and-glamping', stayDest, (req, res) => res.render('pages/camping', { ...stayBase(res.locals.dest), pageTitle: `Camping or Glamping, ${res.locals.dest.name}`, options: bookable().filter((s) => ['camping', 'glamping'].includes(s.kind)) }));
+router.get('/destinations/:slug/availability', stayDest, (req, res) => {
+  const list = bookable();
+  const slug = list.find((s) => s.slug === req.query.type) ? req.query.type : (list[0] || {}).slug;
+  res.render('pages/availability', { ...stayBase(res.locals.dest), pageTitle: `Availability Calendar, ${res.locals.dest.name}`, options: list, slug, extraScripts: ['/js/calendar.js'] });
+});
+
 // Enquiry form (footer, contact page, rendezvous spaces)
 router.post('/enquiry', limiter(10), (req, res) => {
   const name = clean(req.body.name, 100);

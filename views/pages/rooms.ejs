@@ -1,4 +1,4 @@
-<%- include('../partials/page-hero', { title: 'Room Types & Rates', eyebrow: 'Destinations', crumbs: [['Destinations', '/destinations'], ['Accommodation', '/destinations#stay'], ['Room Types & Rates']] }) %>
+<%- include('../partials/page-hero', { title: 'Room Types & Rates', eyebrow: dest.name, crumbs: crumbs.concat([['Room Types & Rates']]) }) %>
 <section class="section"><div class="container">
   <div class="table-wrap"><table class="table">
     <thead><tr><th>Room type</th><th>Sleeps</th><th>Good to know</th><th>Rate</th><th></th></tr></thead>
@@ -9,7 +9,7 @@
           <td data-label="Sleeps"><%= s.sleeps %></td>
           <td data-label="Good to know"><%= (s.features || []).join(', ') %></td>
           <td data-label="Rate"><%= s.rate ? s.rate : 'On request' %></td>
-          <td><a class="link-arrow" href="/stay/availability?type=<%= s.slug %>">Availability <%- icon('arrow-right') %></a></td>
+          <td><a class="link-arrow" href="/destinations/<%= dest.slug %>/availability?type=<%= s.slug %>">Availability <%- icon('arrow-right') %></a></td>
         </tr>
       <% }) %>
     </tbody>

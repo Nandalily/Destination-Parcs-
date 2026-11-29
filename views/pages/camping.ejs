@@ -1,4 +1,4 @@
-<%- include('../partials/page-hero', { title: 'Camping or Glamping', eyebrow: 'Destinations', crumbs: [['Destinations', '/destinations'], ['Accommodation', '/destinations#stay'], ['Camping or Glamping']] }) %>
+<%- include('../partials/page-hero', { title: 'Camping or Glamping', eyebrow: dest.name, crumbs: crumbs.concat([['Camping or Glamping']]) }) %>
 <section class="section"><div class="container">
   <div class="grid grid--2">
     <% options.forEach(function (s) { %>
@@ -9,7 +9,7 @@
           <p><%= s.blurb %></p>
           <ul class="ticks"><% (s.features || []).forEach(function (f) { %><li><%- icon('check') %><%= f %></li><% }) %></ul>
           <p class="scard__meta"><%- icon('users') %>Sleeps up to <%= s.sleeps %> <span class="dot"></span> <strong><%= s.rate ? s.rate : 'Rates on request' %></strong></p>
-          <a class="link-arrow" href="/stay/availability?type=<%= s.slug %>">Check availability <%- icon('arrow-right') %></a>
+          <a class="link-arrow" href="/destinations/<%= dest.slug %>/availability?type=<%= s.slug %>">Check availability <%- icon('arrow-right') %></a>
         </div>
       </article>
     <% }) %>

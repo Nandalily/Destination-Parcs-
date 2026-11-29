@@ -17,10 +17,9 @@ const GROUPS = [
     ['/things-to-do/upcoming', 'Upcoming Activities', 'Coming next'],
   ]],
   ['Stay', [
-    ['/stay', 'Accommodation', 'Stay at The Farm', 'stay'],
-    ['/stay/rooms', 'Room Types & Rates', 'Stay'],
-    ['/stay/camping-and-glamping', 'Camping or Glamping', 'Stay'],
-    ['/stay/availability', 'Availability Calendar', 'Stay'],
+    ['/destinations/the-farm/rooms', 'Room Types & Rates (The Farm)', 'The Farm', 'stay'],
+    ['/destinations/the-farm/camping-and-glamping', 'Camping or Glamping (The Farm)', 'The Farm'],
+    ['/destinations/the-farm/availability', 'Availability Calendar (The Farm)', 'The Farm'],
   ]],
   ['Breaks & Packages', [
     ['/breaks', 'Breaks & Packages', 'Plan a break', 'breaks'],
