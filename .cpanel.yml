@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    # Copies the site from the Git repository into the Node.js app folder.
+    # Change APP if your Node.js app root is not ~/destination-parcs.
+    # storage/ (JSON data and uploads), .env and node_modules are never touched.
+    - export APP=$HOME/destination-parcs
+    - mkdir -p $APP
+    - /bin/rsync -a --delete --exclude='.git' --exclude='.env' --exclude='storage' --exclude='node_modules' --exclude='tmp' ./ $APP/
+    - mkdir -p $APP/tmp && touch $APP/tmp/restart.txt
